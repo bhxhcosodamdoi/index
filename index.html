@@ -355,11 +355,11 @@
 
   <!-- STEP 5: xác nhận & gửi -->
   <div class="panel" data-step="5" style="display:none">
-    <h2>5. Xác nhận thông tin đăng ký</h2>
-    <p class="sub">Kiểm tra lại thông tin trước khi gửi. Cán bộ thu sẽ liên hệ để hoàn tất hồ sơ.</p>
+    <h2>5. Xác nhận thông tin đăng ký tư vấn hoặc tham gia (không bắt buộc tham gia)</h2>
+    <p class="sub">Kiểm tra lại thông tin trước khi gửi. Nhân viên chúng tôi sẽ liên hệ để hỗ trợ.</p>
     <div class="result-card" id="reviewCard"></div>
     <div class="field" style="margin-top:16px">
-      <label><input type="checkbox" id="agree" style="width:auto; margin-right:8px;">Tôi cam đoan thông tin trên là chính xác và đồng ý được BHXH cơ sở liên hệ để xử lý đăng ký.</label>
+      <label><input type="checkbox" id="agree" style="width:auto; margin-right:8px;">Tôi xác nhận thông tin trên là chính xác và đồng ý được BHXH cơ sở Đầm Dơi liên hệ để tư vấn, hỗ trợ.</label>
     </div>
     <div class="btnrow"><button class="nav back" onclick="goStep(4)">← Quay lại</button><button class="nav submit" onclick="submitForm()">✓ Gửi đăng ký</button></div>
   </div>
@@ -368,8 +368,8 @@
   <div class="panel" id="doneScreen" style="display:none">
     <div class="confirm-box">
       <div class="check">✅</div>
-      <h2>Đăng ký đã được ghi nhận</h2>
-      <p class="sub">Cán bộ BHXH cơ sở sẽ liên hệ theo số điện thoại bạn đã cung cấp để hoàn tất hồ sơ và thu tiền theo phương thức đã chọn.</p>
+      <h2>Đăng ký tư vấn hỗ trợ từ BHXH cơ sở Đầm Dơi đã được ghi nhận</h2>
+      <p class="sub">Nhân viên chúng tôi sẽ liên hệ theo số điện thoại bạn đã cung cấp để tư vấn và hỗ trợ. Đây là đăng ký tư vấn, không bắt buộc tham gia.</p>
       <div class="maso" id="regCode"></div>
       <div class="note" id="sheetStatusNote" style="margin-top:10px; text-align:left;"></div>
       <div class="btnrow" style="justify-content:center; margin-top:20px;">
@@ -529,7 +529,7 @@ function updateCalc(){
   let periodNote='';
   let periodTotal=c.payable;
   if(c.method==='onceMany'||c.method==='onceMissing'){
-    periodNote = c.method==='onceMany' ? 'Số tiền đóng một lần sẽ được cán bộ thu tính theo số năm cụ thể bạn đăng ký (tối đa 5 năm), có chiết khấu theo lãi suất đầu tư quỹ.' : 'Số tiền đóng một lần cho thời gian còn thiếu sẽ được cán bộ thu tính cụ thể theo số năm còn thiếu (tối đa 10 năm).';
+    periodNote = 'Phương thức đóng một lần cho nhiều năm về sau (tối đa 5 năm) hoặc đóng một lần cho những năm còn thiếu để hưởng lương hưu: vui lòng liên hệ trực tiếp cơ quan BHXH để được tính chính xác, do lãi suất đầu tư quỹ được điều chỉnh theo từng thời kỳ nên phần mềm này chưa hỗ trợ tính số tiền cụ thể.';
   } else {
     periodTotal = c.payable*c.months;
   }
@@ -539,7 +539,7 @@ function updateCalc(){
     <div class="result-row"><span class="k">Nhà nước hỗ trợ</span><span class="v">− ${fmt(c.supportAmount)}/tháng</span></div>
     <div class="result-row"><span class="k">Phương thức đóng</span><span class="v">${methodLabel(c.method)}</span></div>
     <div class="result-row total"><span class="k">Số tiền thực đóng${(c.method==='onceMany'||c.method==='onceMissing')?'':` (${methodLabel(c.method).toLowerCase()})`}</span><span class="v">${(c.method==='onceMany'||c.method==='onceMissing')? fmt(c.payable)+'/tháng quy đổi' : fmt(periodTotal)}</span></div>
-    ${periodNote?`<div class="note blue" style="margin-top:8px">${periodNote}</div>`:''}
+    ${periodNote?`<div class="note" style="margin-top:8px">${periodNote}</div>`:''}
   `;
 }
 buildIncomeOptions();
@@ -555,18 +555,84 @@ function pensionCumulative(monthlyPension, drawYears){
   return monthlyPension*12*((Math.pow(1+PENSION_ADJUST_RATE, drawYears)-1)/PENSION_ADJUST_RATE);
 }
 
+// Tuổi nghỉ hưu theo lộ trình Nghị định 135/2020/NĐ-CP (tính gần đúng theo năm sinh,
+// chưa tách chi tiết theo tháng sinh như Phụ lục I/II của Nghị định).
+// Nam: 60t3m (sinh 1961) tăng dần 3 tháng/năm đến 62t0m (sinh 1968 trở đi, đạt mốc 2028)
+// Nữ: 55t4m (sinh 1966) tăng dần 4 tháng/năm đến 60t0m (sinh 1980 trở đi, đạt mốc 2035)
+
+function getRetireAgeMonths(gender, birthYear){
+  if(gender==='nam'){
+    return Math.min(744, Math.max(720, 720 + 3*(birthYear-1960)));
+  } else {
+    return Math.min(720, Math.max(660, 660 + 4*(birthYear-1965)));
+  }
+}
+function monthsToYM(months){
+  const y=Math.floor(months/12), m=Math.round(months%12);
+  return m===0? `${y} tuổi` : `${y} tuổi ${m} tháng`;
+}
+
+function getAgeFromDob(dobStr){
+  if(!dobStr) return null;
+  const dob=new Date(dobStr);
+  if(isNaN(dob.getTime())) return null;
+  const today=new Date();
+  let age=today.getFullYear()-dob.getFullYear();
+  const m=today.getMonth()-dob.getMonth();
+  if(m<0 || (m===0 && today.getDate()<dob.getDate())) age--;
+  return age;
+}
+
 function renderPension(){
   const income=Number(incomeSelect.value)||1500000;
   const gender=document.getElementById('gender').value;
   const ratePct=PENSION_RATE[gender]*100;
   const monthlyPension=income*PENSION_RATE[gender];
+  const c=calc();
+  const total15Years=c.payable*12*15;
+
+  const dobVal=document.getElementById('dob').value;
+  const age=getAgeFromDob(dobVal);
+  let retireRow='';
+  let farNote='';
+  if(age!==null){
+    const dob=new Date(dobVal);
+    const birthYear=dob.getFullYear();
+    const retireAgeMonths=getRetireAgeMonths(gender, birthYear);
+    const retireDate=new Date(dob); retireDate.setMonth(retireDate.getMonth()+retireAgeMonths);
+    const today=new Date();
+    let monthsToRetire=(retireDate.getFullYear()-today.getFullYear())*12 + (retireDate.getMonth()-today.getMonth());
+    monthsToRetire=Math.max(monthsToRetire,0);
+    const yearsToRetire=monthsToRetire/12;
+    const retireAgeLabel=monthsToYM(retireAgeMonths);
+
+    // Trượt giá chỉ áp dụng kể từ khi BẮT ĐẦU nhận lương hưu trở về sau (xem bảng lũy kế bên dưới),
+    // KHÔNG áp dụng cho giai đoạn trước khi nghỉ hưu — nên không cộng dồn 6,45%/năm ở đây.
+    const pensionAtRetire=monthlyPension;
+
+    retireRow=`
+      <div class="result-row"><span class="k">Tuổi hiện tại</span><span class="v">${age} tuổi</span></div>
+      <div class="result-row"><span class="k">Tuổi nghỉ hưu theo lộ trình hiện hành (${gender==='nam'?'Nam':'Nữ'}, sinh năm ${birthYear})</span><span class="v">${retireAgeLabel} (còn ${yearsToRetire.toFixed(1)} năm)</span></div>
+      <div class="result-row redline"><span class="k">Lương hưu ước tính nhận khi đủ tuổi nghỉ hưu (theo thu nhập hiện chọn)</span><span class="v">${fmt(pensionAtRetire)}/tháng</span></div>
+    `;
+    farNote=`<div class="note" style="margin-top:8px">Đây là <strong>số liệu ước tính</strong> theo mức thu nhập bạn đang chọn hôm nay. Trượt giá/điều chỉnh lương hưu chỉ được tính <strong>kể từ khi bắt đầu nhận lương hưu trở về sau</strong> (xem bảng lũy kế bên dưới), không áp dụng cho giai đoạn trước khi nghỉ hưu.</div>`;
+  }
 
   document.getElementById('pensionCard').innerHTML=`
     <div class="result-row"><span class="k">Giới tính</span><span class="v">${gender==='nam'?'Nam':'Nữ'}</span></div>
     <div class="result-row"><span class="k">Mức thu nhập tháng làm căn cứ</span><span class="v">${fmt(income)}</span></div>
     <div class="result-row"><span class="k">Tỷ lệ hưởng lương hưu (đủ 15 năm đóng)</span><span class="v">${ratePct.toFixed(2)}%</span></div>
-    <div class="result-row total"><span class="k">Lương hưu tháng đầu khi nghỉ hưu</span><span class="v">${fmt(monthlyPension)}/tháng</span></div>
+    <div class="result-row total"><span class="k">Lương hưu tháng đầu khi nghỉ hưu (theo mức thu nhập hiện chọn)</span><span class="v">${fmt(monthlyPension)}/tháng</span></div>
+    <div class="result-row"><span class="k">Tổng số tiền dự kiến phải đóng trong 15 năm để đủ điều kiện</span><span class="v">${fmt(total15Years)}</span></div>
+    ${retireRow}
   `;
+  if(farNote){
+    document.getElementById('pensionCard').insertAdjacentHTML('beforeend', farNote);
+  }
+  if(age===null){
+    document.getElementById('pensionCard').insertAdjacentHTML('beforeend', `<div class="note" style="margin-top:8px">Chưa xác định được tuổi nghỉ hưu dự kiến do chưa điền ngày sinh ở Bước 1.</div>`);
+  }
+  document.getElementById('pensionCard').insertAdjacentHTML('beforeend', `<div class="note" style="margin-top:8px">Tuổi nghỉ hưu tính gần đúng theo lộ trình tại Nghị định 135/2020/NĐ-CP (Nam đạt 62 tuổi từ năm 2028, Nữ đạt 60 tuổi từ năm 2035), chưa tách chi tiết theo tháng sinh — số liệu chính xác theo Phụ lục I/II của Nghị định, đề nghị đối chiếu với cán bộ BHXH.</div>`);
 
   const durations=[10,20,30];
   let rows='';
