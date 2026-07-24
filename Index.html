@@ -5,19 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đăng ký BHXH tự nguyện - BHXH cơ sở Đầm Dơi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#12232b;
-    --paper:#f6f3ea;
-    --teal-900:#0d3b3a;
-    --teal-700:#155e5a;
-    --teal-500:#1f8a80;
-    --gold:#c98a2c;
-    --gold-soft:#f0dcb2;
-    --line:#d9d2bd;
+    --navy:#062148;
+    --blue-900:#0a3568;
+    --blue-700:#0f4fa0;
+    --blue-600:#1565c0;
+    --blue-500:#2e86e6;
+    --blue-100:#e7f1fc;
+    --paper:#eef4fb;
+    --white:#ffffff;
+    --ink:#0c2137;
+    --red:#c62828;
+    --red-soft:#fdeceb;
+    --line:#d3e2f0;
     --card:#ffffff;
-    --danger:#b3452f;
+    --gold:#e0a92c;
     --radius:14px;
   }
   *{box-sizing:border-box;}
@@ -27,36 +31,43 @@
     background:var(--paper);
     color:var(--ink);
     background-image:
-      radial-gradient(circle at 10% 0%, rgba(31,138,128,0.08), transparent 40%),
-      radial-gradient(circle at 90% 10%, rgba(201,138,44,0.10), transparent 35%);
+      radial-gradient(circle at 8% 0%, rgba(21,101,192,0.10), transparent 40%),
+      radial-gradient(circle at 92% 8%, rgba(6,33,72,0.08), transparent 35%);
   }
-  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 80px;}
+  .wrap{max-width:940px;margin:0 auto;padding:28px 20px 80px;}
 
   /* HERO */
   .hero{
-    background:linear-gradient(135deg,var(--teal-900),var(--teal-700));
-    color:#fbf7ec;
+    background:linear-gradient(135deg,var(--navy),var(--blue-700) 70%,var(--blue-600));
+    color:#ffffff;
     border-radius:20px;
     padding:34px 30px;
     position:relative;
     overflow:hidden;
     margin-bottom:22px;
+    box-shadow:0 10px 30px rgba(6,33,72,0.25);
   }
   .hero::after{
     content:"";
-    position:absolute; right:-60px; top:-60px;
+    position:absolute; right:-70px; top:-70px;
+    width:240px; height:240px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,0.14), transparent 70%);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; left:-40px; bottom:-90px;
     width:220px; height:220px; border-radius:50%;
-    background:radial-gradient(circle, rgba(201,138,44,0.35), transparent 70%);
+    background:radial-gradient(circle, rgba(46,134,230,0.35), transparent 70%);
   }
   .hero .eyebrow{
     font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
-    color:var(--gold-soft); font-weight:600; margin-bottom:10px;
+    color:#bfe0ff; font-weight:700; margin-bottom:10px; position:relative;
   }
   .hero h1{
     font-family:'Fraunces',serif; font-weight:600;
-    font-size:clamp(26px,4vw,36px); margin:0 0 10px; line-height:1.15;
+    font-size:clamp(26px,4vw,36px); margin:0 0 10px; line-height:1.15; color:#ffffff; position:relative;
   }
-  .hero p{margin:0; max-width:60ch; opacity:.92; font-size:15px; line-height:1.55;}
+  .hero p{margin:0; max-width:62ch; opacity:.95; font-size:15px; line-height:1.55; color:#eaf3ff; position:relative;}
 
   /* STEP NAV */
   .stepnav{display:flex; gap:6px; margin:22px 0 18px; flex-wrap:wrap;}
@@ -64,16 +75,16 @@
     flex:1; min-width:110px;
     border:1px solid var(--line); background:var(--card);
     border-radius:10px; padding:10px 8px; cursor:pointer;
-    font-family:inherit; font-size:12.5px; font-weight:600; color:#7a7263;
+    font-family:inherit; font-size:12.5px; font-weight:600; color:#5b7591;
     display:flex; flex-direction:column; align-items:center; gap:3px;
     transition:.2s;
   }
   .stepnav button .num{
-    width:22px;height:22px;border-radius:50%;background:#eee6d4;color:#8a7f65;
+    width:22px;height:22px;border-radius:50%;background:var(--blue-100);color:var(--blue-700);
     display:flex;align-items:center;justify-content:center;font-size:11px;
   }
-  .stepnav button.active{border-color:var(--teal-500); color:var(--teal-900); box-shadow:0 3px 10px rgba(21,94,90,0.12);}
-  .stepnav button.active .num{background:var(--teal-500); color:#fff;}
+  .stepnav button.active{border-color:var(--blue-600); color:var(--blue-900); box-shadow:0 3px 10px rgba(21,101,192,0.15);}
+  .stepnav button.active .num{background:var(--blue-600); color:#fff;}
   .stepnav button.done .num{background:var(--gold); color:#fff;}
 
   .panel{
@@ -81,17 +92,17 @@
     padding:28px; margin-bottom:16px;
   }
   .panel h2{
-    font-family:'Fraunces',serif; font-weight:600; font-size:21px; margin:0 0 4px; color:var(--teal-900);
+    font-family:'Fraunces',serif; font-weight:600; font-size:21px; margin:0 0 4px; color:var(--blue-900);
   }
-  .panel .sub{font-size:13.5px; color:#78705e; margin:0 0 20px;}
+  .panel .sub{font-size:13.5px; color:#5b7591; margin:0 0 20px;}
 
-  label{display:block; font-size:13.5px; font-weight:600; margin-bottom:6px; color:#3b3529;}
-  .req{color:var(--danger);}
+  label{display:block; font-size:13.5px; font-weight:600; margin-bottom:6px; color:var(--blue-900);}
+  .req{color:var(--red);}
   input[type=text], input[type=tel], input[type=date], input[type=number], select{
     width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px;
-    font-family:inherit; font-size:14.5px; background:#fdfcf8; color:var(--ink);
+    font-family:inherit; font-size:14.5px; background:#fbfdff; color:var(--ink);
   }
-  input:focus, select:focus{outline:2px solid var(--teal-500); outline-offset:1px; border-color:var(--teal-500);}
+  input:focus, select:focus{outline:2px solid var(--blue-500); outline-offset:1px; border-color:var(--blue-500);}
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
   .field{margin-bottom:16px;}
   @media(max-width:600px){.grid2{grid-template-columns:1fr;}}
@@ -99,82 +110,85 @@
   .radio-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px;}
   .radio-card{
     border:1.5px solid var(--line); border-radius:11px; padding:13px 14px; cursor:pointer;
-    display:flex; align-items:flex-start; gap:10px; background:#fdfcf8; transition:.15s;
+    display:flex; align-items:flex-start; gap:10px; background:#fbfdff; transition:.15s;
   }
-  .radio-card:hover{border-color:var(--teal-500);}
-  .radio-card.sel{border-color:var(--teal-500); background:#eef8f6; box-shadow:0 2px 8px rgba(31,138,128,.12);}
+  .radio-card:hover{border-color:var(--blue-500);}
+  .radio-card.sel{border-color:var(--blue-600); background:var(--blue-100); box-shadow:0 2px 8px rgba(21,101,192,.14);}
   .radio-card input{margin-top:3px;}
-  .radio-card .t{font-weight:600; font-size:14px;}
-  .radio-card .d{font-size:12px; color:#7a7263; margin-top:2px; line-height:1.4;}
+  .radio-card .t{font-weight:700; font-size:14px; color:var(--blue-900);}
+  .radio-card .d{font-size:12px; color:#5b7591; margin-top:2px; line-height:1.4;}
 
-  .slider-box{background:#fbf8ef; border:1px solid var(--gold-soft); border-radius:12px; padding:18px 18px 14px;}
-  input[type=range]{width:100%; accent-color:var(--teal-500);}
+  .slider-box{background:var(--blue-100); border:1px solid #c6def4; border-radius:12px; padding:18px 18px 14px;}
   .slider-readout{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;}
-  .slider-readout .val{font-family:'Fraunces',serif; font-size:22px; color:var(--teal-900); font-weight:600;}
-  .slider-minmax{display:flex; justify-content:space-between; font-size:11px; color:#9c9377;}
+  .slider-readout .val{font-family:'Fraunces',serif; font-size:22px; color:var(--blue-900); font-weight:700;}
+  .slider-minmax{display:flex; justify-content:space-between; font-size:11px; color:#5b7591;}
   .income-picker{display:flex; align-items:center; gap:10px; margin:4px 0 2px;}
   .income-picker select{
     flex:1; padding:11px 12px; border:1px solid var(--line); border-radius:9px;
-    font-family:inherit; font-size:15px; font-weight:600; background:#fdfcf8; color:var(--teal-900);
+    font-family:inherit; font-size:15px; font-weight:700; background:#fff; color:var(--blue-900);
   }
   .step-btn{
-    width:40px; height:40px; flex:0 0 auto; border-radius:9px; border:1px solid var(--teal-500);
-    background:#fff; color:var(--teal-700); font-size:20px; font-weight:700; cursor:pointer; line-height:1;
+    width:40px; height:40px; flex:0 0 auto; border-radius:9px; border:1px solid var(--blue-600);
+    background:#fff; color:var(--blue-700); font-size:20px; font-weight:700; cursor:pointer; line-height:1;
   }
-  .step-btn:hover{background:var(--teal-500); color:#fff;}
-  .step-btn:disabled{opacity:.35; cursor:not-allowed; background:#fff; color:var(--teal-700);}
+  .step-btn:hover{background:var(--blue-600); color:#fff;}
+  .step-btn:disabled{opacity:.35; cursor:not-allowed; background:#fff; color:var(--blue-700);}
 
   .result-card{
-    background:linear-gradient(180deg,#f4faf9,#eef7f5); border:1px solid #cfe6e0; border-radius:12px;
+    background:linear-gradient(180deg,#f3f8fd,#eaf3fc); border:1px solid #cfe1f4; border-radius:12px;
     padding:18px 20px; margin-top:16px;
   }
-  .result-row{display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed #cfe6e0; font-size:14px;}
+  .result-row{display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed #cfe1f4; font-size:14px; gap:12px;}
   .result-row:last-child{border-bottom:none;}
-  .result-row .k{color:#3f5c58;}
-  .result-row .v{font-weight:700; color:var(--teal-900);}
+  .result-row .k{color:#345876;}
+  .result-row .v{font-weight:700; color:var(--blue-900); text-align:right;}
   .result-row.total{font-size:16px; padding-top:12px;}
   .result-row.total .v{color:var(--gold); font-size:19px;}
+  .result-row.redline .v{color:var(--red);}
 
   .benefits{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:10px;}
-  .benefit{background:#fff; border:1px solid var(--line); border-radius:11px; padding:14px 15px;}
+  .benefit{background:#fbfdff; border:1px solid var(--line); border-radius:11px; padding:14px 15px;}
   .benefit .icon{font-size:20px; margin-bottom:6px; display:block;}
-  .benefit .t{font-weight:700; font-size:13.5px; margin-bottom:4px; color:var(--teal-900);}
-  .benefit .d{font-size:12.3px; color:#655e4e; line-height:1.5;}
+  .benefit .t{font-weight:700; font-size:13.5px; margin-bottom:4px; color:var(--blue-900);}
+  .benefit .d{font-size:12.3px; color:#3f5c74; line-height:1.5;}
   .benefit.new{border-color:var(--gold); background:#fffaf0;}
   .badge-new{display:inline-block; background:var(--gold); color:#fff; font-size:10px; padding:1px 7px; border-radius:20px; margin-left:6px; vertical-align:2px;}
 
   .btnrow{display:flex; justify-content:space-between; gap:10px; margin-top:22px;}
   button.nav{
-    border:none; border-radius:10px; padding:12px 22px; font-family:inherit; font-weight:600;
+    border:none; border-radius:10px; padding:12px 22px; font-family:inherit; font-weight:700;
     font-size:14px; cursor:pointer;
   }
-  button.next{background:var(--teal-700); color:#fff;}
-  button.next:hover{background:var(--teal-900);}
-  button.back{background:transparent; color:var(--teal-700); border:1px solid var(--line);}
+  button.next{background:var(--blue-700); color:#fff;}
+  button.next:hover{background:var(--navy);}
+  button.back{background:transparent; color:var(--blue-700); border:1px solid var(--line);}
   button.submit{background:var(--gold); color:#fff;}
-  button.submit:hover{background:#a9721f;}
+  button.submit:hover{background:#b98a1f;}
   button.nav:disabled{opacity:.45; cursor:not-allowed;}
 
-  .note{font-size:12px; color:#8a8267; margin-top:10px; line-height:1.5;}
-  .err{color:var(--danger); font-size:12.5px; margin-top:4px; display:none;}
+  .note{font-size:12.5px; color:var(--red); margin-top:10px; line-height:1.6; background:var(--red-soft); border:1px dashed #f0b8b3; border-radius:9px; padding:10px 12px;}
+  .note.blue{color:#345876; background:var(--blue-100); border:1px dashed #bcd8f2;}
+  .err{color:var(--red); font-size:12.5px; margin-top:4px; display:none;}
 
   .confirm-box{text-align:center; padding:30px 10px;}
   .confirm-box .check{font-size:44px;}
   .maso{
-    display:inline-block; margin-top:10px; background:#eef8f6; border:1px dashed var(--teal-500);
-    padding:8px 16px; border-radius:9px; font-family:'Fraunces',serif; font-size:17px; color:var(--teal-900);
+    display:inline-block; margin-top:10px; background:var(--blue-100); border:1px dashed var(--blue-600);
+    padding:8px 16px; border-radius:9px; font-family:'Fraunces',serif; font-size:17px; color:var(--blue-900);
   }
 
-  .toggle-admin{
-    text-align:center; margin-top:6px;
-  }
-  .toggle-admin a{font-size:12px; color:#9c9377; cursor:pointer; text-decoration:underline;}
+  .toggle-admin{text-align:center; margin-top:6px;}
+  .toggle-admin a{font-size:12px; color:#7891a8; cursor:pointer; text-decoration:underline;}
 
-  table{width:100%; border-collapse:collapse; font-size:12.5px; margin-top:14px;}
-  th,td{border:1px solid var(--line); padding:7px 8px; text-align:left;}
-  th{background:#f0ede0;}
+  table{width:100%; border-collapse:collapse; font-size:12.8px; margin-top:14px;}
+  th,td{border:1px solid var(--line); padding:8px 9px; text-align:left;}
+  th{background:var(--blue-700); color:#fff; font-weight:700;}
+  td.redcell{color:var(--red); font-weight:700;}
+  td.totalcell{color:var(--blue-900); font-weight:800; background:#f3f8fd;}
   .admin-actions{display:flex; gap:10px; margin-top:12px;}
   .admin-actions button{padding:8px 14px; font-size:12.5px;}
+
+  .section-title{font-family:'Fraunces',serif; font-weight:600; font-size:16.5px; color:var(--blue-900); margin:22px 0 4px;}
 </style>
 </head>
 <body>
@@ -217,7 +231,7 @@
     <div class="field">
       <label>Đã từng tham gia BHXH (bắt buộc hoặc tự nguyện) trước đây?</label>
       <div class="radio-cards" id="everParticipated">
-        <label class="radio-card" data-val="no"><input type="radio" name="ever" value="no"><div><div class="t">Chưa từng tham gia</div></div></label>
+        <label class="radio-card" data-val="no"><input type="radio" name="ever" value="no" checked><div><div class="t">Chưa từng tham gia</div></div></label>
         <label class="radio-card" data-val="yes"><input type="radio" name="ever" value="yes"><div><div class="t">Đã từng tham gia, đang bảo lưu</div></div></label>
       </div>
     </div>
@@ -228,18 +242,14 @@
   <!-- STEP 2: nhóm đối tượng hỗ trợ -->
   <div class="panel" data-step="2" style="display:none">
     <h2>2. Nhóm đối tượng được hỗ trợ mức đóng</h2>
-    <p class="sub">Nhà nước hỗ trợ một phần mức đóng theo Nghị định 159/2025/NĐ-CP, tính trên mức thu nhập chuẩn nghèo đa chiều khu vực nông thôn.</p>
+    <p class="sub">Nhà nước hỗ trợ một phần mức đóng theo Nghị định 159/2025/NĐ-CP, tính trên mức thu nhập chuẩn nghèo đa chiều khu vực nông thôn (1.500.000 đ/tháng).</p>
     <div class="radio-cards" id="supportGroup">
-      <label class="radio-card" data-val="ngheo"><input type="radio" name="grp" value="ngheo"><div><div class="t">Hộ nghèo, xã đảo, đặc khu</div><div class="d">Được hỗ trợ 50% mức đóng chuẩn nghèo</div></div></label>
-      <label class="radio-card" data-val="canngheo"><input type="radio" name="grp" value="canngheo"><div><div class="t">Hộ cận nghèo</div><div class="d">Được hỗ trợ 40% mức đóng chuẩn nghèo</div></div></label>
-      <label class="radio-card" data-val="dantoc"><input type="radio" name="grp" value="dantoc"><div><div class="t">Dân tộc thiểu số</div><div class="d">Được hỗ trợ 30% mức đóng chuẩn nghèo</div></div></label>
-      <label class="radio-card" data-val="khac" data-sel="true"><input type="radio" name="grp" value="khac" checked><div><div class="t">Đối tượng khác</div><div class="d">Được hỗ trợ 20% mức đóng chuẩn nghèo</div></div></label>
+      <label class="radio-card" data-val="ngheo"><input type="radio" name="grp" value="ngheo"><div><div class="t">Hộ nghèo, xã đảo, đặc khu</div><div class="d">Hỗ trợ 50% — tương đương 165.000 đ/tháng</div></div></label>
+      <label class="radio-card" data-val="canngheo"><input type="radio" name="grp" value="canngheo"><div><div class="t">Hộ cận nghèo</div><div class="d">Hỗ trợ 40% — tương đương 132.000 đ/tháng</div></div></label>
+      <label class="radio-card" data-val="dantoc"><input type="radio" name="grp" value="dantoc"><div><div class="t">Dân tộc thiểu số</div><div class="d">Hỗ trợ 30% — tương đương 99.000 đ/tháng</div></div></label>
+      <label class="radio-card" data-val="khac" data-sel="true"><input type="radio" name="grp" value="khac" checked><div><div class="t">Đối tượng khác</div><div class="d">Hỗ trợ 20% — tương đương 66.000 đ/tháng</div></div></label>
     </div>
-    <div class="field" style="margin-top:16px">
-      <label>Mức thu nhập chuẩn nghèo đa chiều khu vực nông thôn hiện hành (đ/tháng)</label>
-      <input type="number" id="chuannghèo" value="1500000" step="50000">
-      <div class="note">Số hỗ trợ được tính trên mức này (theo NĐ 159/2025/NĐ-CP), không phụ thuộc mức thu nhập bạn chọn ở bước sau. Cán bộ thu có thể điều chỉnh nếu Chính phủ ban hành mức chuẩn nghèo mới.</div>
-    </div>
+    <input type="hidden" id="chuannghèo" value="1500000">
     <div class="btnrow"><button class="nav back" onclick="goStep(1)">← Quay lại</button><button class="nav next" onclick="goStep(3)">Tiếp tục →</button></div>
   </div>
 
@@ -259,18 +269,21 @@
         <button type="button" class="step-btn" id="incomeUp" aria-label="Tăng 50.000 đồng">+</button>
       </div>
       <div class="slider-minmax">
-        <span id="incomeMinLabel">Thấp nhất: 1.500.000 đ (chuẩn nghèo nông thôn)</span>
-        <span id="incomeMaxLabel">Cao nhất: 50.600.000 đ (20 lần mức tham chiếu) · mỗi nấc 50.000 đ</span>
+        <span id="incomeMinLabel">Thấp nhất: 1.500.000 đ</span>
+        <span id="incomeMaxLabel">Cao nhất: 50.600.000 đ · mỗi nấc 50.000 đ</span>
       </div>
     </div>
+    <input type="hidden" id="thamchieu" value="2530000">
 
     <div class="field" style="margin-top:16px">
-      <label>Mức tham chiếu hiện hành (đ/tháng)</label>
-      <input type="number" id="thamchieu" value="2530000" step="50000">
-      <div class="note">Mức tối đa để chọn thu nhập đóng = 20 × mức tham chiếu. Điều chỉnh ô này nếu mức tham chiếu thay đổi theo quy định của Chính phủ (hiện hành từ 01/7/2026: 2.530.000 đ).</div>
+      <label>Giới tính (dùng để tính lương hưu dự kiến ở bước sau)</label>
+      <select id="gender">
+        <option value="nam">Nam</option>
+        <option value="nu">Nữ</option>
+      </select>
     </div>
 
-    <div class="field" style="margin-top:18px">
+    <div class="field" style="margin-top:4px">
       <label>Phương thức đóng</label>
       <select id="method">
         <option value="1">Hằng tháng</option>
@@ -290,11 +303,11 @@
   <!-- STEP 4: chế độ hưởng -->
   <div class="panel" data-step="4" style="display:none">
     <h2>4. Chế độ được hưởng khi tham gia BHXH tự nguyện</h2>
-    <p class="sub">Theo Luật Bảo hiểm xã hội số 41/2024/QH15, hiệu lực từ 01/7/2025.</p>
+    <p class="sub">Theo Luật Bảo hiểm xã hội số 41/2024/QH15 (hiệu lực 01/7/2025) và bảng minh họa mức đóng BHXH tự nguyện từ 01/7/2026.</p>
     <div class="benefits">
       <div class="benefit new">
         <span class="icon">👶</span>
-        <div class="t">Trợ cấp thai sản <span class="badge-new">Mới từ 2025</span></div>
+        <div class="t">Trợ cấp thai sản <span class="badge-new">Mới</span></div>
         <div class="d">Đóng BHXH tự nguyện từ đủ 6 tháng trở lên trong 12 tháng trước khi sinh con: được trợ cấp 2.000.000 đ/con.</div>
       </div>
       <div class="benefit">
@@ -303,14 +316,14 @@
         <div class="d">Đủ tuổi nghỉ hưu và đủ 15 năm đóng BHXH: hưởng lương hưu hằng tháng. Có thể đóng một lần cho thời gian còn thiếu (tối đa 10 năm) để đủ điều kiện.</div>
       </div>
       <div class="benefit">
+        <span class="icon">🩺</span>
+        <div class="t">BHYT trong thời gian hưởng hưu</div>
+        <div class="d">Người hưởng lương hưu được quỹ BHXH đóng BHYT, cấp thẻ miễn phí, mức hưởng 95% chi phí khám bệnh, chữa bệnh theo quy định.</div>
+      </div>
+      <div class="benefit">
         <span class="icon">💰</span>
         <div class="t">BHXH một lần</div>
         <div class="d">Nếu không tiếp tục tham gia và không đủ điều kiện hưởng hưu trí, được xem xét hưởng BHXH một lần theo quy định.</div>
-      </div>
-      <div class="benefit">
-        <span class="icon">🕊️</span>
-        <div class="t">Chế độ tử tuất</div>
-        <div class="d">Thân nhân được hưởng trợ cấp mai táng và trợ cấp tuất một lần khi người tham gia qua đời.</div>
       </div>
       <div class="benefit">
         <span class="icon">🪪</span>
@@ -323,17 +336,30 @@
         <div class="d">Có thể chuyển đổi phương thức đóng hoặc mức thu nhập làm căn cứ đóng vào các kỳ đóng tiếp theo.</div>
       </div>
     </div>
-    <div class="note">Lưu ý: BHXH tự nguyện <strong>không</strong> bao gồm chế độ ốm đau, tai nạn lao động - bệnh nghề nghiệp và trợ cấp thất nghiệp như BHXH bắt buộc.</div>
+
+    <div class="section-title">🏦 Ước tính lương hưu hằng tháng</div>
+    <div class="result-card" id="pensionCard"></div>
+    <div class="note">Mức hưởng lương hưu 1 tháng tính theo bảng minh họa chính thức của BHXH tỉnh Cà Mau tại thời điểm đủ 15 năm đóng: <strong>Nam = 64,96%</strong> và <strong>Nữ = 73,08%</strong> mức thu nhập tháng làm căn cứ đóng (đã bao gồm dự kiến trượt giá thu nhập đóng trong quá trình tham gia). Đóng trên 15 năm, mức lương hưu thực tế sẽ cao hơn — cán bộ BHXH sẽ tính chính xác khi giải quyết chế độ.</div>
+
+    <div class="section-title">📈 Tổng số tiền dự kiến nhận lũy kế khi hưởng lương hưu</div>
+    <div id="pensionTableWrap"></div>
+    <div class="note">Phần <strong style="color:var(--red)">tô đỏ</strong> là số tiền tăng thêm dự kiến do <strong>trượt giá điều chỉnh lương hưu hằng năm</strong>, tính theo mức tăng bình quân 10 năm gần đây khoảng <strong>6,45%/năm</strong>. Đây là số liệu <strong>tạm tính minh họa</strong>; mức điều chỉnh thực tế từng năm do Chính phủ quyết định và có thể cao hơn hoặc thấp hơn con số này.</div>
+
+    <div class="section-title">🕊️ Chế độ tử tuất</div>
+    <div class="result-card" id="tuatCard"></div>
+    <div class="note">Số liệu tuất một lần là <strong>ước tính dự kiến</strong> theo bảng minh họa của BHXH tỉnh Cà Mau, <strong>chưa tính trượt giá</strong>. Mức hưởng thực tế do cơ quan BHXH tính cụ thể tại thời điểm giải quyết chế độ.</div>
+
+    <div class="note blue">Lưu ý: BHXH tự nguyện <strong>không</strong> bao gồm chế độ ốm đau, tai nạn lao động - bệnh nghề nghiệp và trợ cấp thất nghiệp như BHXH bắt buộc.</div>
     <div class="btnrow"><button class="nav back" onclick="goStep(3)">← Quay lại</button><button class="nav next" onclick="goStep(5)">Xem lại & gửi đăng ký →</button></div>
   </div>
 
   <!-- STEP 5: xác nhận & gửi -->
   <div class="panel" data-step="5" style="display:none">
-    <h2>5. Xác nhận thông tin đăng ký</h2>
-    <p class="sub">Kiểm tra lại thông tin trước khi gửi. Cán bộ thu sẽ liên hệ để hoàn tất hồ sơ.</p>
+    <h2>5. Xác nhận thông tin đăng ký tư vấn hoặc tham gia (không bắt buộc tham gia)</h2>
+    <p class="sub">Kiểm tra lại thông tin trước khi gửi. Nhân viên chúng tôi sẽ liên hệ để hỗ trợ.</p>
     <div class="result-card" id="reviewCard"></div>
     <div class="field" style="margin-top:16px">
-      <label><input type="checkbox" id="agree" style="width:auto; margin-right:8px;">Tôi cam đoan thông tin trên là chính xác và đồng ý được BHXH cơ sở liên hệ để xử lý đăng ký.</label>
+      <label><input type="checkbox" id="agree" style="width:auto; margin-right:8px;">Tôi xác nhận thông tin trên là chính xác và đồng ý được BHXH cơ sở Đầm Dơi liên hệ để tư vấn, hỗ trợ.</label>
     </div>
     <div class="btnrow"><button class="nav back" onclick="goStep(4)">← Quay lại</button><button class="nav submit" onclick="submitForm()">✓ Gửi đăng ký</button></div>
   </div>
@@ -342,10 +368,10 @@
   <div class="panel" id="doneScreen" style="display:none">
     <div class="confirm-box">
       <div class="check">✅</div>
-      <h2>Đăng ký đã được ghi nhận</h2>
-      <p class="sub">Cán bộ BHXH cơ sở sẽ liên hệ theo số điện thoại bạn đã cung cấp để hoàn tất hồ sơ và thu tiền theo phương thức đã chọn.</p>
+      <h2>Đăng ký tư vấn hỗ trợ từ BHXH cơ sở Đầm Dơi đã được ghi nhận</h2>
+      <p class="sub">Nhân viên chúng tôi sẽ liên hệ theo số điện thoại bạn đã cung cấp để tư vấn và hỗ trợ. Đây là đăng ký tư vấn, không bắt buộc tham gia.</p>
       <div class="maso" id="regCode"></div>
-      <div class="note" id="sheetStatusNote" style="margin-top:10px;"></div>
+      <div class="note" id="sheetStatusNote" style="margin-top:10px; text-align:left;"></div>
       <div class="btnrow" style="justify-content:center; margin-top:20px;">
         <button class="nav back" onclick="location.reload()">Đăng ký người khác</button>
       </div>
@@ -367,8 +393,7 @@
 </div>
 
 <script>
-// Dán URL Web app của Google Apps Script vào giữa hai dấu ngoặc kép bên dưới
-// (xem hướng dẫn trong file HUONG_DAN_KET_NOI_GOOGLE_SHEET.md)
+// Dán URL Web app của Google Apps Script vào giữa hai dấu ngoặc kép bên dưới nếu cần đổi
 const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxSo4Ue-qRNx8gggr4UsEzyHQssg3fkvcnB_8WzPgS1nrFxWPq5mRwqDEz8XVLIHLEB/exec";
 
 const steps=[1,2,3,4,5];
@@ -382,11 +407,10 @@ function renderNav(){
     const b=document.createElement('button');
     b.className = s===current?'active':(s<current?'done':'');
     b.innerHTML=`<span class="num">${s<current?'✓':s}</span><span>${stepLabels[s-1]}</span>`;
-    b.onclick=()=>{ if(s<=current || validatedUpTo(s)) goStep(s); };
+    b.onclick=()=>{ if(s<=current) goStep(s); };
     nav.appendChild(b);
   });
 }
-function validatedUpTo(){ return current>1; }
 
 function goStep(n){
   if(n===2 && !validateStep1()) return;
@@ -395,6 +419,7 @@ function goStep(n){
   document.querySelector(`.panel[data-step="${n}"]`).style.display='block';
   renderNav();
   if(n===3) updateCalc();
+  if(n===4) renderPension();
   if(n===5) renderReview();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -406,7 +431,6 @@ function validateStep1(){
   return ok;
 }
 
-// radio card styling
 document.querySelectorAll('.radio-card').forEach(card=>{
   card.addEventListener('click',()=>{
     const group=card.closest('.radio-cards');
@@ -414,9 +438,8 @@ document.querySelectorAll('.radio-card').forEach(card=>{
     card.classList.add('sel');
   });
 });
-// init default selected
 document.querySelectorAll('.radio-cards').forEach(g=>{
-  const checked=g.querySelector('input[checked]');
+  const checked=g.querySelector('input:checked');
   if(checked) checked.closest('.radio-card').classList.add('sel');
 });
 
@@ -448,7 +471,6 @@ function buildIncomeOptions(){
     opt.value=v; opt.textContent=fmt(v);
     incomeSelect.appendChild(opt);
   }
-  // đảm bảo giá trị cao nhất luôn có mặt dù không tròn bước 50.000 từ min
   if((max-min)%STEP!==0){
     const opt=document.createElement('option');
     opt.value=max; opt.textContent=fmt(max);
@@ -456,8 +478,8 @@ function buildIncomeOptions(){
   }
   const clamped=Math.min(Math.max(prevVal,min),max);
   incomeSelect.value = incomeSelect.querySelector(`option[value="${clamped}"]`) ? clamped : min;
-  document.getElementById('incomeMinLabel').textContent = `Thấp nhất: ${fmt(min)} (chuẩn nghèo nông thôn)`;
-  document.getElementById('incomeMaxLabel').textContent = `Cao nhất: ${fmt(max)} (20 lần mức tham chiếu) · mỗi nấc 50.000 đ`;
+  document.getElementById('incomeMinLabel').textContent = `Thấp nhất: ${fmt(min)}`;
+  document.getElementById('incomeMaxLabel').textContent = `Cao nhất: ${fmt(max)} · mỗi nấc 50.000 đ`;
   refreshStepButtons();
 }
 function refreshStepButtons(){
@@ -481,8 +503,6 @@ incomeDown.addEventListener('click',()=>{
     incomeSelect.dispatchEvent(new Event('change'));
   }
 });
-thamchieu.addEventListener('input',()=>{ buildIncomeOptions(); updateCalc(); });
-chuannghèoInput.addEventListener('input',()=>{ buildIncomeOptions(); updateCalc(); });
 document.getElementById('method').addEventListener('change',updateCalc);
 document.querySelectorAll('input[name=grp]').forEach(r=>r.addEventListener('change',updateCalc));
 
@@ -509,13 +529,12 @@ function updateCalc(){
   let periodNote='';
   let periodTotal=c.payable;
   if(c.method==='onceMany'||c.method==='onceMissing'){
-    periodNote = c.method==='onceMany' ? 'Số tiền đóng một lần sẽ được cán bộ thu tính theo số năm cụ thể bạn đăng ký (tối đa 5 năm), có chiết khấu theo lãi suất đầu tư quỹ.' : 'Số tiền đóng một lần cho thời gian còn thiếu sẽ được cán bộ thu tính cụ thể theo số năm còn thiếu (tối đa 10 năm).';
+    periodNote = 'Phương thức đóng một lần cho nhiều năm về sau (tối đa 5 năm) hoặc đóng một lần cho những năm còn thiếu để hưởng lương hưu: vui lòng liên hệ trực tiếp cơ quan BHXH để được tính chính xác, do lãi suất đầu tư quỹ được điều chỉnh theo từng thời kỳ nên phần mềm này chưa hỗ trợ tính số tiền cụ thể.';
   } else {
     periodTotal = c.payable*c.months;
   }
   document.getElementById('calcCard').innerHTML=`
     <div class="result-row"><span class="k">Nhóm đối tượng</span><span class="v">${c.supp.label} (hỗ trợ ${Math.round(c.supp.pct*100)}%)</span></div>
-    <div class="result-row"><span class="k">Số tiền Nhà nước hỗ trợ/tháng</span><span class="v">${fmt(c.supportAmount)}</span></div>
     <div class="result-row"><span class="k">Mức đóng chuẩn (22% × thu nhập chọn)</span><span class="v">${fmt(c.monthlyPremium)}/tháng</span></div>
     <div class="result-row"><span class="k">Nhà nước hỗ trợ</span><span class="v">− ${fmt(c.supportAmount)}/tháng</span></div>
     <div class="result-row"><span class="k">Phương thức đóng</span><span class="v">${methodLabel(c.method)}</span></div>
@@ -525,6 +544,126 @@ function updateCalc(){
 }
 buildIncomeOptions();
 updateCalc();
+
+// ===== LƯƠNG HƯU =====
+const PENSION_RATE = { nam:0.6496, nu:0.7308 };   // theo bảng minh họa BHXH tỉnh Cà Mau, đủ 15 năm đóng
+const PENSION_ADJUST_RATE = 0.0645;               // mức tăng bình quân 10 năm qua (~6,45%/năm)
+const MAI_TANG_PHI = 25300000;                    // 10 lần mức tham chiếu hiện hành
+const TUAT_1_LAN_HE_SO = 10;                      // ước tính theo bảng minh họa: tuất 1 lần ≈ 10 × mức thu nhập chọn
+
+function pensionCumulative(monthlyPension, drawYears){
+  return monthlyPension*12*((Math.pow(1+PENSION_ADJUST_RATE, drawYears)-1)/PENSION_ADJUST_RATE);
+}
+
+// Tuổi nghỉ hưu theo lộ trình Nghị định 135/2020/NĐ-CP (tính gần đúng theo năm sinh,
+// chưa tách chi tiết theo tháng sinh như Phụ lục I/II của Nghị định).
+// Nam: 60t3m (sinh 1961) tăng dần 3 tháng/năm đến 62t0m (sinh 1968 trở đi, đạt mốc 2028)
+// Nữ: 55t4m (sinh 1966) tăng dần 4 tháng/năm đến 60t0m (sinh 1980 trở đi, đạt mốc 2035)
+
+function getRetireAgeMonths(gender, birthYear){
+  if(gender==='nam'){
+    return Math.min(744, Math.max(720, 720 + 3*(birthYear-1960)));
+  } else {
+    return Math.min(720, Math.max(660, 660 + 4*(birthYear-1965)));
+  }
+}
+function monthsToYM(months){
+  const y=Math.floor(months/12), m=Math.round(months%12);
+  return m===0? `${y} tuổi` : `${y} tuổi ${m} tháng`;
+}
+
+function getAgeFromDob(dobStr){
+  if(!dobStr) return null;
+  const dob=new Date(dobStr);
+  if(isNaN(dob.getTime())) return null;
+  const today=new Date();
+  let age=today.getFullYear()-dob.getFullYear();
+  const m=today.getMonth()-dob.getMonth();
+  if(m<0 || (m===0 && today.getDate()<dob.getDate())) age--;
+  return age;
+}
+
+function renderPension(){
+  const income=Number(incomeSelect.value)||1500000;
+  const gender=document.getElementById('gender').value;
+  const ratePct=PENSION_RATE[gender]*100;
+  const monthlyPension=income*PENSION_RATE[gender];
+  const c=calc();
+  const total15Years=c.payable*12*15;
+
+  const dobVal=document.getElementById('dob').value;
+  const age=getAgeFromDob(dobVal);
+  let retireRow='';
+  let farNote='';
+  if(age!==null){
+    const dob=new Date(dobVal);
+    const birthYear=dob.getFullYear();
+    const retireAgeMonths=getRetireAgeMonths(gender, birthYear);
+    const retireDate=new Date(dob); retireDate.setMonth(retireDate.getMonth()+retireAgeMonths);
+    const today=new Date();
+    let monthsToRetire=(retireDate.getFullYear()-today.getFullYear())*12 + (retireDate.getMonth()-today.getMonth());
+    monthsToRetire=Math.max(monthsToRetire,0);
+    const yearsToRetire=monthsToRetire/12;
+    const retireAgeLabel=monthsToYM(retireAgeMonths);
+
+    // Trượt giá chỉ áp dụng kể từ khi BẮT ĐẦU nhận lương hưu trở về sau (xem bảng lũy kế bên dưới),
+    // KHÔNG áp dụng cho giai đoạn trước khi nghỉ hưu — nên không cộng dồn 6,45%/năm ở đây.
+    const pensionAtRetire=monthlyPension;
+
+    retireRow=`
+      <div class="result-row"><span class="k">Tuổi hiện tại</span><span class="v">${age} tuổi</span></div>
+      <div class="result-row"><span class="k">Tuổi nghỉ hưu theo lộ trình hiện hành (${gender==='nam'?'Nam':'Nữ'}, sinh năm ${birthYear})</span><span class="v">${retireAgeLabel} (còn ${yearsToRetire.toFixed(1)} năm)</span></div>
+      <div class="result-row redline"><span class="k">Lương hưu ước tính nhận khi đủ tuổi nghỉ hưu (theo thu nhập hiện chọn)</span><span class="v">${fmt(pensionAtRetire)}/tháng</span></div>
+    `;
+    farNote=`<div class="note" style="margin-top:8px">Đây là <strong>số liệu ước tính</strong> theo mức thu nhập bạn đang chọn hôm nay. Trượt giá/điều chỉnh lương hưu chỉ được tính <strong>kể từ khi bắt đầu nhận lương hưu trở về sau</strong> (xem bảng lũy kế bên dưới), không áp dụng cho giai đoạn trước khi nghỉ hưu.</div>`;
+  }
+
+  document.getElementById('pensionCard').innerHTML=`
+    <div class="result-row"><span class="k">Giới tính</span><span class="v">${gender==='nam'?'Nam':'Nữ'}</span></div>
+    <div class="result-row"><span class="k">Mức thu nhập tháng làm căn cứ</span><span class="v">${fmt(income)}</span></div>
+    <div class="result-row"><span class="k">Tỷ lệ hưởng lương hưu (đủ 15 năm đóng)</span><span class="v">${ratePct.toFixed(2)}%</span></div>
+    <div class="result-row total"><span class="k">Lương hưu tháng đầu khi nghỉ hưu (theo mức thu nhập hiện chọn)</span><span class="v">${fmt(monthlyPension)}/tháng</span></div>
+    <div class="result-row"><span class="k">Tổng số tiền dự kiến phải đóng trong 15 năm để đủ điều kiện</span><span class="v">${fmt(total15Years)}</span></div>
+    ${retireRow}
+  `;
+  if(farNote){
+    document.getElementById('pensionCard').insertAdjacentHTML('beforeend', farNote);
+  }
+  if(age===null){
+    document.getElementById('pensionCard').insertAdjacentHTML('beforeend', `<div class="note" style="margin-top:8px">Chưa xác định được tuổi nghỉ hưu dự kiến do chưa điền ngày sinh ở Bước 1.</div>`);
+  }
+  document.getElementById('pensionCard').insertAdjacentHTML('beforeend', `<div class="note" style="margin-top:8px">Tuổi nghỉ hưu tính gần đúng theo lộ trình tại Nghị định 135/2020/NĐ-CP (Nam đạt 62 tuổi từ năm 2028, Nữ đạt 60 tuổi từ năm 2035), chưa tách chi tiết theo tháng sinh — số liệu chính xác theo Phụ lục I/II của Nghị định, đề nghị đối chiếu với cán bộ BHXH.</div>`);
+
+  const durations=[10,20,30];
+  let rows='';
+  durations.forEach(y=>{
+    const flat=monthlyPension*12*y;
+    const grown=pensionCumulative(monthlyPension,y);
+    const truotGia=grown-flat;
+    rows+=`<tr>
+      <td>Sau ${y} năm hưởng lương hưu</td>
+      <td>${fmt(flat)}</td>
+      <td class="redcell">+ ${fmt(truotGia)}</td>
+      <td class="totalcell">${fmt(grown)}</td>
+    </tr>`;
+  });
+  document.getElementById('pensionTableWrap').innerHTML=`
+    <table>
+      <tr><th>Thời gian hưởng</th><th>Số tiền gốc (không trượt giá)</th><th>Phần tăng thêm do trượt giá</th><th>Tổng cộng dự kiến nhận</th></tr>
+      ${rows}
+    </table>`;
+
+  // Tử tuất
+  const tuat1lan=income*TUAT_1_LAN_HE_SO;
+  document.getElementById('tuatCard').innerHTML=`
+    <div class="result-row"><span class="k">Nếu chết trong thời gian đang hưởng lương hưu</span><span class="v"></span></div>
+    <div class="result-row"><span class="k">— Trợ cấp mai táng phí</span><span class="v">${fmt(MAI_TANG_PHI)}</span></div>
+    <div class="result-row"><span class="k">— Trợ cấp thêm cho thân nhân</span><span class="v">≈ 3 tháng lương hưu hiện hưởng</span></div>
+    <div class="result-row"><span class="k">Nếu đã đóng đủ 5 năm nhưng chưa đủ điều kiện hưởng hưu trí</span><span class="v"></span></div>
+    <div class="result-row redline"><span class="k">— Trợ cấp tuất một lần (dự kiến, chưa tính trượt giá)</span><span class="v">${fmt(tuat1lan)}</span></div>
+  `;
+}
+document.getElementById('gender').addEventListener('change',renderPension);
 
 function renderReview(){
   const c=calc();
@@ -537,6 +676,7 @@ function renderReview(){
     <div class="result-row"><span class="k">Địa chỉ</span><span class="v">${document.getElementById('address').value}</span></div>
     <div class="result-row"><span class="k">Đã tham gia trước đây</span><span class="v">${ever && ever.value==='yes' ? 'Có, đang bảo lưu':'Chưa'}</span></div>
     <div class="result-row"><span class="k">Nhóm đối tượng</span><span class="v">${c.supp.label}</span></div>
+    <div class="result-row"><span class="k">Giới tính</span><span class="v">${document.getElementById('gender').value==='nam'?'Nam':'Nữ'}</span></div>
     <div class="result-row"><span class="k">Mức thu nhập chọn đóng</span><span class="v">${fmt(c.income)}/tháng</span></div>
     <div class="result-row"><span class="k">Phương thức đóng</span><span class="v">${methodLabel(c.method)}</span></div>
     <div class="result-row total"><span class="k">Số tiền thực đóng/tháng</span><span class="v">${fmt(c.payable)}</span></div>
@@ -565,21 +705,19 @@ async function submitForm(){
     address:document.getElementById('address').value,
     ever: ever && ever.value==='yes' ? 'Có':'Chưa',
     group:c.supp.label,
+    gender: document.getElementById('gender').value==='nam'?'Nam':'Nữ',
     income:c.income,
     method:methodLabel(c.method),
     payable:Math.round(c.payable)
   };
-  // luôn lưu bản sao dự phòng trong công cụ
+
   try{
     await window.storage.set('bhxh_tn:'+code, JSON.stringify(record), true);
   }catch(e){ console.error('Lỗi lưu dữ liệu nội bộ', e); }
 
-  // gửi sang Google Sheet nếu đã cấu hình URL
   let sheetStatus = 'notconfigured';
   if(GOOGLE_SHEET_WEBAPP_URL){
     try{
-      // no-cors vì Apps Script Web app không trả CORS header đọc được từ trình duyệt;
-      // dữ liệu vẫn được ghi vào Sheet phía server dù không đọc được phản hồi ở đây.
       await fetch(GOOGLE_SHEET_WEBAPP_URL, {
         method:'POST',
         mode:'no-cors',
@@ -600,14 +738,14 @@ async function submitForm(){
 
   const noteEl=document.getElementById('sheetStatusNote');
   if(sheetStatus==='sent'){
+    noteEl.className='note blue';
     noteEl.textContent='Đã gửi dữ liệu vào Google Sheet.';
-    noteEl.style.color='#155e5a';
   } else if(sheetStatus==='failed'){
+    noteEl.className='note';
     noteEl.textContent='Không gửi được sang Google Sheet (đã lưu bản dự phòng trong công cụ, vui lòng kiểm tra kết nối / URL Apps Script).';
-    noteEl.style.color='#b3452f';
   } else {
-    noteEl.textContent='Chưa cấu hình Google Sheet — dữ liệu chỉ đang lưu trong công cụ này. Xem HUONG_DAN_KET_NOI_GOOGLE_SHEET.md để kết nối.';
-    noteEl.style.color='#8a8267';
+    noteEl.className='note';
+    noteEl.textContent='Chưa cấu hình Google Sheet — dữ liệu chỉ đang lưu trong công cụ này.';
   }
 }
 
@@ -648,8 +786,8 @@ async function loadAdmin(){
 }
 function exportCSV(){
   if(!lastRecords.length){ alert('Chưa có dữ liệu để xuất.'); return; }
-  const headers=['Mã','Họ tên','Ngày sinh','CCCD','SĐT','Địa chỉ','Đã từng tham gia','Nhóm đối tượng','Thu nhập chọn','Phương thức','Đóng/tháng','Thời gian gửi'];
-  const rows=lastRecords.map(r=>[r.code,r.fullname,r.dob,r.cccd,r.phone,r.address,r.ever,r.group,r.income,r.method,r.payable,r.submittedAt]);
+  const headers=['Mã','Họ tên','Ngày sinh','CCCD','SĐT','Địa chỉ','Đã từng tham gia','Nhóm đối tượng','Giới tính','Thu nhập chọn','Phương thức','Đóng/tháng','Thời gian gửi'];
+  const rows=lastRecords.map(r=>[r.code,r.fullname,r.dob,r.cccd,r.phone,r.address,r.ever,r.group,r.gender,r.income,r.method,r.payable,r.submittedAt]);
   let csv='\uFEFF'+headers.join(',')+'\n'+rows.map(row=>row.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob);
