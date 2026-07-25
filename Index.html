@@ -107,6 +107,63 @@
   .field{margin-bottom:16px;}
   @media(max-width:600px){.grid2{grid-template-columns:1fr;}}
 
+  /* ===== TỐI ƯU DI ĐỘNG (màn hình đứng) ===== */
+  @media(max-width:480px){
+    .wrap{padding:14px 10px 60px;}
+    .hero{padding:20px 16px; border-radius:16px; margin-bottom:14px;}
+    .hero .eyebrow{font-size:10.5px; margin-bottom:6px;}
+    .hero h1{font-size:21px; margin:0 0 7px;}
+    .hero p{font-size:12.5px; line-height:1.5;}
+
+    .stepnav{gap:4px; margin:14px 0 12px;}
+    .stepnav button{min-width:0; padding:7px 4px; font-size:9.5px; gap:2px;}
+    .stepnav button .num{width:18px; height:18px; font-size:9.5px;}
+
+    .panel{padding:16px 14px; border-radius:11px; margin-bottom:10px;}
+    .panel h2{font-size:16.5px;}
+    .panel .sub{font-size:11.5px; margin-bottom:14px;}
+
+    label{font-size:12px; margin-bottom:4px;}
+    input[type=text], input[type=tel], input[type=date], input[type=number], select{
+      padding:9px 10px; font-size:13.5px; border-radius:8px;
+    }
+    .field{margin-bottom:12px;}
+
+    .radio-cards{grid-template-columns:1fr; gap:8px;}
+    .radio-card{padding:10px 11px;}
+    .radio-card .t{font-size:12.5px;}
+    .radio-card .d{font-size:11px;}
+
+    .slider-box{padding:13px 12px 10px;}
+    .slider-readout .val{font-size:17px;}
+    .slider-minmax{font-size:9.5px; flex-direction:column; gap:2px;}
+    .income-picker select{font-size:13px; padding:9px 10px;}
+    .step-btn{width:34px; height:34px; font-size:17px;}
+
+    .result-card{padding:13px 14px;}
+    .result-row{font-size:12px; padding:5px 0; gap:8px;}
+    .result-row.total{font-size:13.5px;}
+    .result-row.total .v{font-size:15px;}
+
+    .benefits{grid-template-columns:1fr; gap:8px;}
+    .benefit{padding:11px 12px;}
+    .benefit .t{font-size:12.5px;}
+    .benefit .d{font-size:11px;}
+
+    .section-title{font-size:14px; margin:16px 0 4px;}
+    .note{font-size:11px; padding:8px 10px;}
+
+    .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:12px; border-radius:9px;}
+    table{font-size:10.5px; margin-top:0; min-width:520px;}
+    th,td{padding:6px 7px;}
+
+    .btnrow{flex-direction:column-reverse; gap:8px; margin-top:16px;}
+    .btnrow button.nav{width:100%; padding:12px 16px; font-size:13.5px;}
+
+    .maso{font-size:14px; padding:7px 12px;}
+    .confirm-box .check{font-size:34px;}
+  }
+
   .radio-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px;}
   .radio-card{
     border:1.5px solid var(--line); border-radius:11px; padding:13px 14px; cursor:pointer;
@@ -420,7 +477,7 @@ function goStep(n){
   renderNav();
   if(n===3) updateCalc();
   if(n===4) renderPension();
-  if(n===5) renderReview();
+  if(n===5){ renderReview(); logConsultation(); }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -648,10 +705,10 @@ function renderPension(){
     </tr>`;
   });
   document.getElementById('pensionTableWrap').innerHTML=`
-    <table>
+    <div class="table-scroll"><table>
       <tr><th>Thời gian hưởng</th><th>Số tiền gốc (không trượt giá)</th><th>Phần tăng thêm do trượt giá</th><th>Tổng cộng dự kiến nhận</th></tr>
       ${rows}
-    </table>`;
+    </table></div>`;
 
   // Tử tuất
   const tuat1lan=income*TUAT_1_LAN_HE_SO;
@@ -668,6 +725,14 @@ document.getElementById('gender').addEventListener('change',renderPension);
 function renderReview(){
   const c=calc();
   const ever=document.querySelector('input[name=ever]:checked');
+  const showPeriodTotal = (c.method==='3'||c.method==='6'||c.method==='12');
+  const periodTotal = c.payable*c.months;
+  const periodRow = showPeriodTotal
+    ? `<div class="result-row total"><span class="k">Tổng số tiền đóng theo phương thức đã chọn (${c.months} tháng)</span><span class="v">${fmt(periodTotal)}</span></div>`
+    : '';
+  const onceNote = (c.method==='onceMany'||c.method==='onceMissing')
+    ? `<div class="note" style="margin-top:8px">Phương thức đóng một lần: vui lòng liên hệ trực tiếp cơ quan BHXH để được tính số tiền cụ thể (lãi suất đầu tư quỹ thay đổi theo từng thời kỳ).</div>`
+    : '';
   document.getElementById('reviewCard').innerHTML=`
     <div class="result-row"><span class="k">Họ và tên</span><span class="v">${document.getElementById('fullname').value}</span></div>
     <div class="result-row"><span class="k">Ngày sinh</span><span class="v">${document.getElementById('dob').value||'—'}</span></div>
@@ -679,24 +744,21 @@ function renderReview(){
     <div class="result-row"><span class="k">Giới tính</span><span class="v">${document.getElementById('gender').value==='nam'?'Nam':'Nữ'}</span></div>
     <div class="result-row"><span class="k">Mức thu nhập chọn đóng</span><span class="v">${fmt(c.income)}/tháng</span></div>
     <div class="result-row"><span class="k">Phương thức đóng</span><span class="v">${methodLabel(c.method)}</span></div>
-    <div class="result-row total"><span class="k">Số tiền thực đóng/tháng</span><span class="v">${fmt(c.payable)}</span></div>
+    <div class="result-row"><span class="k">Số tiền thực đóng/tháng</span><span class="v">${fmt(c.payable)}</span></div>
+    ${periodRow}
   `;
+  if(onceNote) document.getElementById('reviewCard').insertAdjacentHTML('afterend', onceNote);
 }
 
-function genCode(){
+function genCode(prefix){
   const d=new Date();
-  return 'TN'+d.getFullYear().toString().slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
+  return prefix+d.getFullYear().toString().slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
 }
 
-async function submitForm(){
-  if(!document.getElementById('agree').checked){
-    alert('Vui lòng xác nhận cam đoan thông tin trước khi gửi.');
-    return;
-  }
+function buildRecord(code){
   const c=calc();
   const ever=document.querySelector('input[name=ever]:checked');
-  const code=genCode();
-  const record={
+  return {
     code, submittedAt:new Date().toISOString(),
     fullname:document.getElementById('fullname').value,
     dob:document.getElementById('dob').value,
@@ -708,28 +770,54 @@ async function submitForm(){
     gender: document.getElementById('gender').value==='nam'?'Nam':'Nữ',
     income:c.income,
     method:methodLabel(c.method),
-    payable:Math.round(c.payable)
+    payable:Math.round(c.payable),
+    periodTotal: (c.method==='3'||c.method==='6'||c.method==='12') ? Math.round(c.payable*c.months) : ''
   };
+}
+
+async function sendToSheet(record, sheetType){
+  if(!GOOGLE_SHEET_WEBAPP_URL) return 'notconfigured';
+  try{
+    await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({...record, sheetType})
+    });
+    return 'sent';
+  }catch(e){
+    console.error('Lỗi gửi sang Google Sheet', e);
+    return 'failed';
+  }
+}
+
+// Khi người dùng bấm "Xem lại & gửi đăng ký" (vào Bước 5) — ghi nhận là một lượt TƯ VẤN
+// vào sheet phụ "Tư vấn", chưa phải đăng ký chính thức. Chỉ ghi một lần mỗi phiên.
+let tuvanLogged=false;
+async function logConsultation(){
+  if(tuvanLogged) return;
+  tuvanLogged=true;
+  const code=genCode('TV');
+  const record=buildRecord(code);
+  try{
+    await window.storage.set('bhxh_tv:'+code, JSON.stringify(record), true);
+  }catch(e){ console.error('Lỗi lưu tư vấn nội bộ', e); }
+  await sendToSheet(record, 'tuvan');
+}
+
+async function submitForm(){
+  if(!document.getElementById('agree').checked){
+    alert('Vui lòng xác nhận cam đoan thông tin trước khi gửi.');
+    return;
+  }
+  const code=genCode('TN');
+  const record=buildRecord(code);
 
   try{
     await window.storage.set('bhxh_tn:'+code, JSON.stringify(record), true);
   }catch(e){ console.error('Lỗi lưu dữ liệu nội bộ', e); }
 
-  let sheetStatus = 'notconfigured';
-  if(GOOGLE_SHEET_WEBAPP_URL){
-    try{
-      await fetch(GOOGLE_SHEET_WEBAPP_URL, {
-        method:'POST',
-        mode:'no-cors',
-        headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body: JSON.stringify(record)
-      });
-      sheetStatus = 'sent';
-    }catch(e){
-      console.error('Lỗi gửi sang Google Sheet', e);
-      sheetStatus = 'failed';
-    }
-  }
+  const sheetStatus = await sendToSheet(record, 'dangky');
 
   document.querySelectorAll('.panel[data-step]').forEach(p=>p.style.display='none');
   document.getElementById('stepnav').style.display='none';
@@ -773,11 +861,11 @@ async function loadAdmin(){
     }
     records.sort((a,b)=> (b.submittedAt||'').localeCompare(a.submittedAt||''));
     lastRecords=records;
-    let html='<table><tr><th>Mã</th><th>Họ tên</th><th>SĐT</th><th>Nhóm</th><th>Thu nhập chọn</th><th>Đóng/tháng</th><th>Thời gian</th></tr>';
+    let html='<div class="table-scroll"><table><tr><th>Mã</th><th>Họ tên</th><th>SĐT</th><th>Nhóm</th><th>Thu nhập chọn</th><th>Đóng/tháng</th><th>Thời gian</th></tr>';
     records.forEach(r=>{
       html+=`<tr><td>${r.code}</td><td>${r.fullname}</td><td>${r.phone}</td><td>${r.group}</td><td>${fmt(r.income)}</td><td>${fmt(r.payable)}</td><td>${new Date(r.submittedAt).toLocaleString('vi-VN')}</td></tr>`;
     });
-    html+='</table>';
+    html+='</table></div>';
     wrap.innerHTML=html;
   }catch(e){
     wrap.textContent='Không tải được dữ liệu.';
@@ -786,8 +874,8 @@ async function loadAdmin(){
 }
 function exportCSV(){
   if(!lastRecords.length){ alert('Chưa có dữ liệu để xuất.'); return; }
-  const headers=['Mã','Họ tên','Ngày sinh','CCCD','SĐT','Địa chỉ','Đã từng tham gia','Nhóm đối tượng','Giới tính','Thu nhập chọn','Phương thức','Đóng/tháng','Thời gian gửi'];
-  const rows=lastRecords.map(r=>[r.code,r.fullname,r.dob,r.cccd,r.phone,r.address,r.ever,r.group,r.gender,r.income,r.method,r.payable,r.submittedAt]);
+  const headers=['Mã','Họ tên','Ngày sinh','CCCD','SĐT','Địa chỉ','Đã từng tham gia','Nhóm đối tượng','Giới tính','Thu nhập chọn','Phương thức','Đóng/tháng','Tổng tiền theo phương thức','Thời gian gửi'];
+  const rows=lastRecords.map(r=>[r.code,r.fullname,r.dob,r.cccd,r.phone,r.address,r.ever,r.group,r.gender,r.income,r.method,r.payable,r.periodTotal||'',r.submittedAt]);
   let csv='\uFEFF'+headers.join(',')+'\n'+rows.map(row=>row.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob);
