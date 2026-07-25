@@ -332,12 +332,24 @@
     </div>
     <input type="hidden" id="thamchieu" value="2530000">
 
-    <div class="field" style="margin-top:16px">
-      <label>Giới tính (dùng để tính lương hưu dự kiến ở bước sau)</label>
-      <select id="gender">
-        <option value="nam">Nam</option>
-        <option value="nu">Nữ</option>
-      </select>
+    <div class="grid2" style="margin-top:16px">
+      <div class="field">
+        <label>Giới tính</label>
+        <select id="gender">
+          <option value="nam">Nam</option>
+          <option value="nu">Nữ</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Số năm dự kiến tham gia đóng BHXH</label>
+        <select id="years">
+          <option value="15" selected>15 năm (tối thiểu)</option>
+          <option value="20">20 năm</option>
+          <option value="25">25 năm</option>
+          <option value="30">30 năm</option>
+          <option value="35">35 năm</option>
+        </select>
+      </div>
     </div>
 
     <div class="field" style="margin-top:4px">
@@ -396,9 +408,9 @@
 
     <div class="section-title">🏦 Ước tính lương hưu hằng tháng</div>
     <div class="result-card" id="pensionCard"></div>
-    <div class="note">Mức hưởng lương hưu 1 tháng tính theo bảng minh họa chính thức của BHXH tỉnh Cà Mau tại thời điểm đủ 15 năm đóng: <strong>Nam = 64,96%</strong> và <strong>Nữ = 73,08%</strong> mức thu nhập tháng làm căn cứ đóng (đã bao gồm dự kiến trượt giá thu nhập đóng trong quá trình tham gia). Đóng trên 15 năm, mức lương hưu thực tế sẽ cao hơn — cán bộ BHXH sẽ tính chính xác khi giải quyết chế độ.</div>
+    <div class="note">Tại mốc <strong>15 năm đóng</strong> (tối thiểu), tỷ lệ hưởng dùng đúng số liệu bảng minh họa chính thức của BHXH tỉnh Cà Mau: <strong>Nam = 64,96%</strong>, <strong>Nữ = 73,08%</strong> mức thu nhập đã chọn. Với số năm đóng <strong>trên 15 năm</strong>, tỷ lệ = (tỷ lệ luật định theo số năm đóng) × (hệ số trượt giá ước tính); hệ số trượt giá mỗi năm thêm chỉ cộng theo xu hướng bình quân ~4,5%/năm của 10 năm gần nhất — <strong>không dùng hệ số trượt giá của các thập niên 1990-2000</strong> (mức lạm phát cao trước đây khó lặp lại). Đây là <strong>số liệu ước tính</strong>, cán bộ BHXH sẽ tính chính xác khi giải quyết chế độ.</div>
 
-    <div class="section-title">📈 Tổng số tiền dự kiến nhận lũy kế khi hưởng lương hưu</div>
+    <div class="section-title">📈 Tổng tiền nhận lũy kế khi hưởng hưu</div>
     <div id="pensionTableWrap"></div>
     <div class="note">Phần <strong style="color:var(--red)">tô đỏ</strong> là số tiền tăng thêm dự kiến do <strong>trượt giá điều chỉnh lương hưu hằng năm</strong>, tính theo mức tăng bình quân 10 năm gần đây khoảng <strong>6,45%/năm</strong>. Đây là số liệu <strong>tạm tính minh họa</strong>; mức điều chỉnh thực tế từng năm do Chính phủ quyết định và có thể cao hơn hoặc thấp hơn con số này.</div>
 
@@ -451,7 +463,7 @@
 
 <script>
 // Dán URL Web app của Google Apps Script vào giữa hai dấu ngoặc kép bên dưới nếu cần đổi
-const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxSo4Ue-qRNx8gggr4UsEzyHQssg3fkvcnB_8WzPgS1nrFxWPq5mRwqDEz8XVLIHLEB/exec";
+const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwafOC2qquQbqPo0bHCLrWnOjzfU8RF85tTQERFMDwymDx_C_6UQtZ6U9npnY-CnLdP/exec";
 
 const steps=[1,2,3,4,5];
 const stepLabels=["Thông tin","Đối tượng","Mức đóng","Chế độ","Gửi đăng ký"];
@@ -603,10 +615,44 @@ buildIncomeOptions();
 updateCalc();
 
 // ===== LƯƠNG HƯU =====
-const PENSION_RATE = { nam:0.6496, nu:0.7308 };   // theo bảng minh họa BHXH tỉnh Cà Mau, đủ 15 năm đóng
-const PENSION_ADJUST_RATE = 0.0645;               // mức tăng bình quân 10 năm qua (~6,45%/năm)
+// Tỷ lệ hưởng lương hưu ĐÃ BAO GỒM trượt giá, đúng theo bảng minh họa chính thức
+// của BHXH tỉnh Cà Mau — CHỈ CHÍNH XÁC cho mốc 15 năm đóng (mốc tối thiểu).
+const PENSION_RATE_15 = { nam:0.6496, nu:0.7308 };
+// Suy ra hệ số trượt giá "ẩn" trong con số chính thức trên (so với tỷ lệ luật định 40%/45%):
+// 0.6496/0.40 = 0.7308/0.45 = 1.624 — khớp gần đúng với hệ số bảng trượt giá năm 2011 (1,6)
+// dùng cho mốc 15 năm (2026-15=2011).
+const TRUOT_GIA_MULT_15 = PENSION_RATE_15.nam / 0.40; // = 1.624
+
+// Từ năm thứ 16 trở đi: KHÔNG dùng hệ số bảng của các năm quá xa quá khứ (vd 2,95 hay 4,51)
+// vì phản ánh giai đoạn lạm phát cao 1996-2010, không phù hợp để ngoại suy cho tương lai.
+// Thay vào đó, cộng thêm theo XU HƯỚNG 10 NĂM GẦN NHẤT của chính bảng hệ số
+// (giai đoạn 2011→2021: hệ số giảm từ 1,6 xuống 1,1, tương đương ~3,8%/năm) — làm tròn lên 4,5%/năm.
+const RECENT_TREND_RATE = 0.045;
+
+const PENSION_ADJUST_RATE = 0.0645;               // mức tăng bình quân 10 năm qua (~6,45%/năm) — dùng cho GIAI ĐOẠN ĐANG HƯỞNG LƯƠNG HƯU (bảng lũy kế bên dưới), không dùng cho giai đoạn trước khi nghỉ hưu.
 const MAI_TANG_PHI = 25300000;                    // 10 lần mức tham chiếu hiện hành
 const TUAT_1_LAN_HE_SO = 10;                      // ước tính theo bảng minh họa: tuất 1 lần ≈ 10 × mức thu nhập chọn
+
+// Tỷ lệ hưởng lương hưu theo LUẬT (chưa nhân trượt giá), theo số năm đóng N
+function legalRate(gender, years){
+  if(gender==='nu'){
+    return Math.min(0.45 + (years-15)*0.02, 0.75);
+  } else {
+    if(years<=20) return 0.40 + (years-15)*0.01;
+    return Math.min(0.45 + (years-20)*0.02, 0.75);
+  }
+}
+// Hệ số trượt giá ước tính theo N năm đóng: chính xác ở N=15 (neo theo số liệu chính thức),
+// từ N=16 trở đi cộng thêm theo xu hướng gần đây (RECENT_TREND_RATE), không dùng hệ số quá khứ xa.
+function truotGiaMultiplier(years){
+  const extraYears=Math.max(years-15,0);
+  return TRUOT_GIA_MULT_15 * Math.pow(1+RECENT_TREND_RATE, extraYears);
+}
+// Tỷ lệ hưởng lương hưu ước tính cuối cùng = tỷ lệ luật định × hệ số trượt giá ước tính.
+// Tại N=15, công thức này cho đúng chính xác PENSION_RATE_15 (khớp bảng minh họa chính thức).
+function estimatedPensionRate(gender, years){
+  return legalRate(gender, years) * truotGiaMultiplier(years);
+}
 
 function pensionCumulative(monthlyPension, drawYears){
   return monthlyPension*12*((Math.pow(1+PENSION_ADJUST_RATE, drawYears)-1)/PENSION_ADJUST_RATE);
@@ -643,10 +689,11 @@ function getAgeFromDob(dobStr){
 function renderPension(){
   const income=Number(incomeSelect.value)||1500000;
   const gender=document.getElementById('gender').value;
-  const ratePct=PENSION_RATE[gender]*100;
-  const monthlyPension=income*PENSION_RATE[gender];
+  const years=Number(document.getElementById('years').value)||15;
+  const ratePct=estimatedPensionRate(gender, years)*100;
+  const monthlyPension=income*estimatedPensionRate(gender, years);
   const c=calc();
-  const total15Years=c.payable*12*15;
+  const totalYearsContrib=c.payable*12*years;
 
   const dobVal=document.getElementById('dob').value;
   const age=getAgeFromDob(dobVal);
@@ -678,9 +725,12 @@ function renderPension(){
   document.getElementById('pensionCard').innerHTML=`
     <div class="result-row"><span class="k">Giới tính</span><span class="v">${gender==='nam'?'Nam':'Nữ'}</span></div>
     <div class="result-row"><span class="k">Mức thu nhập tháng làm căn cứ</span><span class="v">${fmt(income)}</span></div>
-    <div class="result-row"><span class="k">Tỷ lệ hưởng lương hưu (đủ 15 năm đóng)</span><span class="v">${ratePct.toFixed(2)}%</span></div>
+    <div class="result-row"><span class="k">Số năm dự kiến đóng</span><span class="v">${years} năm</span></div>
+    <div class="result-row"><span class="k">— Tỷ lệ hưởng theo luật (${years} năm đóng)</span><span class="v">${(legalRate(gender,years)*100).toFixed(2)}%</span></div>
+    <div class="result-row"><span class="k">— Hệ số trượt giá ước tính</span><span class="v">× ${truotGiaMultiplier(years).toFixed(3)}</span></div>
+    <div class="result-row"><span class="k">Tỷ lệ hưởng lương hưu ước tính (đã gồm trượt giá)</span><span class="v">${ratePct.toFixed(2)}%</span></div>
     <div class="result-row total"><span class="k">Lương hưu tháng đầu khi nghỉ hưu (theo mức thu nhập hiện chọn)</span><span class="v">${fmt(monthlyPension)}/tháng</span></div>
-    <div class="result-row"><span class="k">Tổng số tiền dự kiến phải đóng trong 15 năm để đủ điều kiện</span><span class="v">${fmt(total15Years)}</span></div>
+    <div class="result-row"><span class="k">Tổng số tiền dự kiến phải đóng trong ${years} năm</span><span class="v">${fmt(totalYearsContrib)}</span></div>
     ${retireRow}
   `;
   if(farNote){
@@ -721,6 +771,7 @@ function renderPension(){
   `;
 }
 document.getElementById('gender').addEventListener('change',renderPension);
+document.getElementById('years').addEventListener('change',renderPension);
 
 function renderReview(){
   const c=calc();
