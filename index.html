@@ -107,6 +107,65 @@
   .field{margin-bottom:16px;}
   @media(max-width:600px){.grid2{grid-template-columns:1fr;}}
 
+  /* ===== TỐI ƯU DI ĐỘNG (điện thoại, kể cả màn hình lớn) ===== */
+  @media(max-width:640px){
+    .wrap{padding:12px 9px 56px;}
+    .hero{padding:17px 14px; border-radius:14px; margin-bottom:12px;}
+    .hero .eyebrow{font-size:10px; margin-bottom:5px;}
+    .hero h1{font-size:19px; margin:0 0 6px;}
+    .hero p{font-size:12px; line-height:1.45;}
+
+    .stepnav{gap:3px; margin:12px 0 10px;}
+    .stepnav button{min-width:0; padding:6px 3px; font-size:9px; gap:2px;}
+    .stepnav button .num{width:17px; height:17px; font-size:9px;}
+
+    .panel{padding:14px 12px; border-radius:10px; margin-bottom:9px;}
+    .panel h2{font-size:15px;}
+    .panel .sub{font-size:11px; margin-bottom:12px;}
+
+    label{font-size:11.5px; margin-bottom:4px;}
+    input[type=text], input[type=tel], input[type=date], input[type=number], select{
+      padding:8px 9px; font-size:13px; border-radius:8px;
+    }
+    .field{margin-bottom:11px;}
+
+    .radio-cards{grid-template-columns:1fr; gap:7px;}
+    .radio-card{padding:9px 10px;}
+    .radio-card .t{font-size:12px;}
+    .radio-card .d{font-size:10.5px;}
+
+    .slider-box{padding:12px 11px 9px;}
+    .slider-readout{font-size:11.5px;}
+    .slider-readout .val{font-size:16px;}
+    .slider-minmax{font-size:9px; flex-direction:column; gap:2px;}
+    .income-picker select{font-size:12.5px; padding:8px 9px;}
+    .step-btn{width:32px; height:32px; font-size:16px;}
+
+    .result-card{padding:12px 13px;}
+    .result-row{font-size:11.5px; padding:5px 0; gap:8px;}
+    .result-row.total{font-size:13px;}
+    .result-row.total .v{font-size:14px;}
+
+    .benefits{grid-template-columns:1fr; gap:7px;}
+    .benefit{padding:10px 11px;}
+    .benefit .icon{font-size:17px;}
+    .benefit .t{font-size:12px;}
+    .benefit .d{font-size:10.5px;}
+
+    .section-title{font-size:13px; margin:14px 0 4px;}
+    .note{font-size:10.5px; padding:7px 9px; line-height:1.5;}
+
+    .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:12px; border-radius:9px;}
+    table{font-size:10.5px; margin-top:0; min-width:520px;}
+    th,td{padding:6px 7px;}
+
+    .btnrow{flex-direction:column-reverse; gap:8px; margin-top:16px;}
+    .btnrow button.nav{width:100%; padding:12px 16px; font-size:13.5px;}
+
+    .maso{font-size:14px; padding:7px 12px;}
+    .confirm-box .check{font-size:34px;}
+  }
+
   .radio-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px;}
   .radio-card{
     border:1.5px solid var(--line); border-radius:11px; padding:13px 14px; cursor:pointer;
@@ -276,12 +335,13 @@
     <input type="hidden" id="thamchieu" value="2530000">
 
     <div class="field" style="margin-top:16px">
-      <label>Giới tính (dùng để tính lương hưu dự kiến ở bước sau)</label>
+      <label>Giới tính (dùng để ước tính lương hưu ở Bước 4)</label>
       <select id="gender">
         <option value="nam">Nam</option>
         <option value="nu">Nữ</option>
       </select>
     </div>
+    <input type="hidden" id="years" value="15">
 
     <div class="field" style="margin-top:4px">
       <label>Phương thức đóng</label>
@@ -339,9 +399,9 @@
 
     <div class="section-title">🏦 Ước tính lương hưu hằng tháng</div>
     <div class="result-card" id="pensionCard"></div>
-    <div class="note">Mức hưởng lương hưu 1 tháng tính theo bảng minh họa chính thức của BHXH tỉnh Cà Mau tại thời điểm đủ 15 năm đóng: <strong>Nam = 64,96%</strong> và <strong>Nữ = 73,08%</strong> mức thu nhập tháng làm căn cứ đóng (đã bao gồm dự kiến trượt giá thu nhập đóng trong quá trình tham gia). Đóng trên 15 năm, mức lương hưu thực tế sẽ cao hơn — cán bộ BHXH sẽ tính chính xác khi giải quyết chế độ.</div>
+    <div class="note">Tại mốc <strong>15 năm đóng</strong> (tối thiểu), tỷ lệ hưởng dùng đúng số liệu bảng minh họa chính thức của BHXH tỉnh Cà Mau: <strong>Nam = 64,96%</strong>, <strong>Nữ = 73,08%</strong> mức thu nhập đã chọn. Với số năm đóng <strong>trên 15 năm</strong>, tỷ lệ = (tỷ lệ luật định theo số năm đóng) × (hệ số trượt giá ước tính); hệ số trượt giá mỗi năm thêm chỉ cộng theo xu hướng bình quân ~4,5%/năm của 10 năm gần nhất — <strong>không dùng hệ số trượt giá của các thập niên 1990-2000</strong> (mức lạm phát cao trước đây khó lặp lại). Đây là <strong>số liệu ước tính</strong>, cán bộ BHXH sẽ tính chính xác khi giải quyết chế độ.</div>
 
-    <div class="section-title">📈 Tổng số tiền dự kiến nhận lũy kế khi hưởng lương hưu</div>
+    <div class="section-title">📈 Tổng tiền nhận lũy kế khi hưởng hưu</div>
     <div id="pensionTableWrap"></div>
     <div class="note">Phần <strong style="color:var(--red)">tô đỏ</strong> là số tiền tăng thêm dự kiến do <strong>trượt giá điều chỉnh lương hưu hằng năm</strong>, tính theo mức tăng bình quân 10 năm gần đây khoảng <strong>6,45%/năm</strong>. Đây là số liệu <strong>tạm tính minh họa</strong>; mức điều chỉnh thực tế từng năm do Chính phủ quyết định và có thể cao hơn hoặc thấp hơn con số này.</div>
 
@@ -394,7 +454,7 @@
 
 <script>
 // Dán URL Web app của Google Apps Script vào giữa hai dấu ngoặc kép bên dưới nếu cần đổi
-const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxSo4Ue-qRNx8gggr4UsEzyHQssg3fkvcnB_8WzPgS1nrFxWPq5mRwqDEz8XVLIHLEB/exec";
+const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwJ1VXe32ZIxUCF9PAzrf7xjcybTlYuw01WjWSOGp_CAb12cH_fV8N65QL_qXhFV96GxQ/exec";
 
 const steps=[1,2,3,4,5];
 const stepLabels=["Thông tin","Đối tượng","Mức đóng","Chế độ","Gửi đăng ký"];
@@ -420,7 +480,7 @@ function goStep(n){
   renderNav();
   if(n===3) updateCalc();
   if(n===4) renderPension();
-  if(n===5) renderReview();
+  if(n===5){ renderReview(); logConsultation(); }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -537,6 +597,7 @@ function updateCalc(){
     <div class="result-row"><span class="k">Nhóm đối tượng</span><span class="v">${c.supp.label} (hỗ trợ ${Math.round(c.supp.pct*100)}%)</span></div>
     <div class="result-row"><span class="k">Mức đóng chuẩn (22% × thu nhập chọn)</span><span class="v">${fmt(c.monthlyPremium)}/tháng</span></div>
     <div class="result-row"><span class="k">Nhà nước hỗ trợ</span><span class="v">− ${fmt(c.supportAmount)}/tháng</span></div>
+    <div class="result-row"><span class="k">Số tiền đóng 1 tháng sau khi trừ ngân sách hỗ trợ</span><span class="v">${fmt(c.payable)}/tháng</span></div>
     <div class="result-row"><span class="k">Phương thức đóng</span><span class="v">${methodLabel(c.method)}</span></div>
     <div class="result-row total"><span class="k">Số tiền thực đóng${(c.method==='onceMany'||c.method==='onceMissing')?'':` (${methodLabel(c.method).toLowerCase()})`}</span><span class="v">${(c.method==='onceMany'||c.method==='onceMissing')? fmt(c.payable)+'/tháng quy đổi' : fmt(periodTotal)}</span></div>
     ${periodNote?`<div class="note" style="margin-top:8px">${periodNote}</div>`:''}
@@ -546,8 +607,38 @@ buildIncomeOptions();
 updateCalc();
 
 // ===== LƯƠNG HƯU =====
-const PENSION_RATE = { nam:0.6496, nu:0.7308 };   // theo bảng minh họa BHXH tỉnh Cà Mau, đủ 15 năm đóng
-const PENSION_ADJUST_RATE = 0.0645;               // mức tăng bình quân 10 năm qua (~6,45%/năm)
+// Tỷ lệ hưởng lương hưu ĐÃ BAO GỒM trượt giá, đúng theo bảng minh họa chính thức
+// của BHXH tỉnh Cà Mau — CHỈ CHÍNH XÁC cho mốc 15 năm đóng (mốc tối thiểu).
+const PENSION_RATE_15 = { nam:0.6496, nu:0.7308 };   // đã gồm trượt giá — theo bảng minh họa BHXH tỉnh Cà Mau, đủ 15 năm đóng
+const LEGAL_RATE_15 = { nam:0.40, nu:0.45 };          // tỷ lệ hưởng theo luật, CHƯA gồm trượt giá, đủ 15 năm đóng
+// Hệ số trượt giá "ẩn" trong số liệu chính thức ở mốc 15 năm: 0,6496/0,40 = 0,7308/0,45 = 1,624
+const TRUOT_GIA_MULT_15 = PENSION_RATE_15.nam / LEGAL_RATE_15.nam; // = 1.624
+// Từ năm thứ 16 trở đi (áp dụng khi ước tính theo số năm CÒN LẠI ĐẾN TUỔI NGHỈ HƯU thực tế,
+// KHÔNG áp dụng cho mốc 15 năm cố định): không dùng hệ số bảng của các thập niên lạm phát cao
+// 1996-2010, mà cộng thêm theo xu hướng bình quân ~4,5%/năm của 10 năm gần nhất trong bảng.
+const RECENT_TREND_RATE = 0.045;
+
+// Tỷ lệ hưởng theo LUẬT (chưa gồm trượt giá), theo số năm đóng N bất kỳ (N ≥ 15)
+function legalRate(gender, years){
+  if(gender==='nu'){
+    return Math.min(0.45 + (years-15)*0.02, 0.75);
+  } else {
+    if(years<=20) return 0.40 + (years-15)*0.01;
+    return Math.min(0.45 + (years-20)*0.02, 0.75);
+  }
+}
+// Hệ số trượt giá ước tính theo N năm đóng: chính xác tại N=15, ngoại suy nhẹ cho N>15
+function truotGiaMultiplier(years){
+  const extraYears=Math.max(years-15,0);
+  return TRUOT_GIA_MULT_15 * Math.pow(1+RECENT_TREND_RATE, extraYears);
+}
+// Tỷ lệ hưởng ước tính cuối cùng cho N năm bất kỳ = tỷ lệ luật định × hệ số trượt giá ước tính
+function estimatedPensionRate(gender, years){
+  return legalRate(gender, years) * truotGiaMultiplier(years);
+}
+// Suy ra hệ số trượt giá "ẩn" trong con số chính thức trên (so với tỷ lệ luật định 40%/45%):
+// 0.6496/0.40 = 0.7308/0.45 = 1.624 — khớp gần đúng với hệ số bảng trượt giá năm 2011 (1,6)
+const PENSION_ADJUST_RATE = 0.0645;               // mức tăng bình quân 10 năm qua (~6,45%/năm) — dùng cho GIAI ĐOẠN ĐANG HƯỞNG LƯƠNG HƯU (bảng lũy kế bên dưới), không dùng cho giai đoạn trước khi nghỉ hưu.
 const MAI_TANG_PHI = 25300000;                    // 10 lần mức tham chiếu hiện hành
 const TUAT_1_LAN_HE_SO = 10;                      // ước tính theo bảng minh họa: tuất 1 lần ≈ 10 × mức thu nhập chọn
 
@@ -586,10 +677,13 @@ function getAgeFromDob(dobStr){
 function renderPension(){
   const income=Number(incomeSelect.value)||1500000;
   const gender=document.getElementById('gender').value;
-  const ratePct=PENSION_RATE[gender]*100;
-  const monthlyPension=income*PENSION_RATE[gender];
+  const years=15; // mốc tối thiểu để đủ điều kiện hưởng hưu trí — dùng làm dòng tham chiếu cố định
+
+  const legalPct=LEGAL_RATE_15[gender]*100;
+  const ratePct=PENSION_RATE_15[gender]*100;
+  const monthlyPension=income*PENSION_RATE_15[gender];
   const c=calc();
-  const total15Years=c.payable*12*15;
+  const totalYearsContrib=c.payable*12*years;
 
   const dobVal=document.getElementById('dob').value;
   const age=getAgeFromDob(dobVal);
@@ -606,24 +700,31 @@ function renderPension(){
     const yearsToRetire=monthsToRetire/12;
     const retireAgeLabel=monthsToYM(retireAgeMonths);
 
-    // Trượt giá chỉ áp dụng kể từ khi BẮT ĐẦU nhận lương hưu trở về sau (xem bảng lũy kế bên dưới),
-    // KHÔNG áp dụng cho giai đoạn trước khi nghỉ hưu — nên không cộng dồn 6,45%/năm ở đây.
-    const pensionAtRetire=monthlyPension;
+    // Ước tính riêng theo N NĂM THỰC TẾ còn lại đến tuổi nghỉ hưu (giả định đóng liên tục
+    // đến lúc nghỉ hưu), dùng tỷ lệ luật định + hệ số trượt giá ước tính — neo chính xác ở
+    // mốc 15 năm, ngoại suy nhẹ cho phần năm nhiều hơn 15. KHÔNG cộng thêm trượt giá của
+    // giai đoạn ĐANG HƯỞNG lương hưu (đó là bảng lũy kế riêng bên dưới).
+    const contribYears=Math.max(yearsToRetire,15);
+    const projectedRatePct=estimatedPensionRate(gender,contribYears)*100;
+    const projectedPension=income*estimatedPensionRate(gender,contribYears);
 
     retireRow=`
       <div class="result-row"><span class="k">Tuổi hiện tại</span><span class="v">${age} tuổi</span></div>
       <div class="result-row"><span class="k">Tuổi nghỉ hưu theo lộ trình hiện hành (${gender==='nam'?'Nam':'Nữ'}, sinh năm ${birthYear})</span><span class="v">${retireAgeLabel} (còn ${yearsToRetire.toFixed(1)} năm)</span></div>
-      <div class="result-row redline"><span class="k">Lương hưu ước tính nhận khi đủ tuổi nghỉ hưu (theo thu nhập hiện chọn)</span><span class="v">${fmt(pensionAtRetire)}/tháng</span></div>
+      <div class="result-row"><span class="k">— Tỷ lệ hưởng ước tính nếu đóng liên tục ${contribYears.toFixed(1)} năm</span><span class="v">${projectedRatePct.toFixed(2)}%</span></div>
+      <div class="result-row redline"><span class="k">Lương hưu ước tính nhận khi đủ tuổi nghỉ hưu (theo thu nhập hiện chọn)</span><span class="v">${fmt(projectedPension)}/tháng</span></div>
     `;
-    farNote=`<div class="note" style="margin-top:8px">Đây là <strong>số liệu ước tính</strong> theo mức thu nhập bạn đang chọn hôm nay. Trượt giá/điều chỉnh lương hưu chỉ được tính <strong>kể từ khi bắt đầu nhận lương hưu trở về sau</strong> (xem bảng lũy kế bên dưới), không áp dụng cho giai đoạn trước khi nghỉ hưu.</div>`;
+    farNote=`<div class="note" style="margin-top:8px">Dòng <strong>"Lương hưu tháng đầu"</strong> ở mốc tối thiểu 15 năm dùng để tham chiếu cố định. Dòng <strong>"Lương hưu ước tính khi đủ tuổi nghỉ hưu"</strong> giả định bạn đóng liên tục đến năm nghỉ hưu (${contribYears.toFixed(1)} năm) với mức thu nhập hôm nay, tỷ lệ trượt giá ước tính ~4,5%/năm cho phần năm sau 15 năm (không dùng số liệu lạm phát cao 1996-2010). Đây là <strong>số liệu ước tính</strong>, không phải cam kết mức hưởng thực tế; trượt giá của giai đoạn <strong>đang hưởng</strong> lương hưu được tính riêng ở bảng lũy kế bên dưới.</div>`;
   }
 
   document.getElementById('pensionCard').innerHTML=`
     <div class="result-row"><span class="k">Giới tính</span><span class="v">${gender==='nam'?'Nam':'Nữ'}</span></div>
     <div class="result-row"><span class="k">Mức thu nhập tháng làm căn cứ</span><span class="v">${fmt(income)}</span></div>
-    <div class="result-row"><span class="k">Tỷ lệ hưởng lương hưu (đủ 15 năm đóng)</span><span class="v">${ratePct.toFixed(2)}%</span></div>
-    <div class="result-row total"><span class="k">Lương hưu tháng đầu khi nghỉ hưu (theo mức thu nhập hiện chọn)</span><span class="v">${fmt(monthlyPension)}/tháng</span></div>
-    <div class="result-row"><span class="k">Tổng số tiền dự kiến phải đóng trong 15 năm để đủ điều kiện</span><span class="v">${fmt(total15Years)}</span></div>
+    <div class="result-row"><span class="k">Số năm đóng (mốc tham chiếu tối thiểu)</span><span class="v">${years} năm</span></div>
+    <div class="result-row"><span class="k">Tỷ lệ hưởng theo luật</span><span class="v">${legalPct.toFixed(0)}%</span></div>
+    <div class="result-row"><span class="k">Tỷ lệ hưởng đã gồm trượt giá qua các năm</span><span class="v">${ratePct.toFixed(2)}%</span></div>
+    <div class="result-row total"><span class="k">Lương hưu tháng đầu (mốc tối thiểu 15 năm)</span><span class="v">${fmt(monthlyPension)}/tháng</span></div>
+    <div class="result-row"><span class="k">Tổng số tiền dự kiến phải đóng trong ${years} năm</span><span class="v">${fmt(totalYearsContrib)}</span></div>
     ${retireRow}
   `;
   if(farNote){
@@ -648,10 +749,10 @@ function renderPension(){
     </tr>`;
   });
   document.getElementById('pensionTableWrap').innerHTML=`
-    <table>
+    <div class="table-scroll"><table>
       <tr><th>Thời gian hưởng</th><th>Số tiền gốc (không trượt giá)</th><th>Phần tăng thêm do trượt giá</th><th>Tổng cộng dự kiến nhận</th></tr>
       ${rows}
-    </table>`;
+    </table></div>`;
 
   // Tử tuất
   const tuat1lan=income*TUAT_1_LAN_HE_SO;
@@ -668,6 +769,14 @@ document.getElementById('gender').addEventListener('change',renderPension);
 function renderReview(){
   const c=calc();
   const ever=document.querySelector('input[name=ever]:checked');
+  const showPeriodTotal = (c.method==='3'||c.method==='6'||c.method==='12');
+  const periodTotal = c.payable*c.months;
+  const periodRow = showPeriodTotal
+    ? `<div class="result-row total"><span class="k">Tổng số tiền đóng theo phương thức đã chọn (${c.months} tháng)</span><span class="v">${fmt(periodTotal)}</span></div>`
+    : '';
+  const onceNote = (c.method==='onceMany'||c.method==='onceMissing')
+    ? `<div class="note" style="margin-top:8px">Phương thức đóng một lần: vui lòng liên hệ trực tiếp cơ quan BHXH để được tính số tiền cụ thể (lãi suất đầu tư quỹ thay đổi theo từng thời kỳ).</div>`
+    : '';
   document.getElementById('reviewCard').innerHTML=`
     <div class="result-row"><span class="k">Họ và tên</span><span class="v">${document.getElementById('fullname').value}</span></div>
     <div class="result-row"><span class="k">Ngày sinh</span><span class="v">${document.getElementById('dob').value||'—'}</span></div>
@@ -679,24 +788,21 @@ function renderReview(){
     <div class="result-row"><span class="k">Giới tính</span><span class="v">${document.getElementById('gender').value==='nam'?'Nam':'Nữ'}</span></div>
     <div class="result-row"><span class="k">Mức thu nhập chọn đóng</span><span class="v">${fmt(c.income)}/tháng</span></div>
     <div class="result-row"><span class="k">Phương thức đóng</span><span class="v">${methodLabel(c.method)}</span></div>
-    <div class="result-row total"><span class="k">Số tiền thực đóng/tháng</span><span class="v">${fmt(c.payable)}</span></div>
+    <div class="result-row"><span class="k">Số tiền thực đóng/tháng</span><span class="v">${fmt(c.payable)}</span></div>
+    ${periodRow}
   `;
+  if(onceNote) document.getElementById('reviewCard').insertAdjacentHTML('afterend', onceNote);
 }
 
-function genCode(){
+function genCode(prefix){
   const d=new Date();
-  return 'TN'+d.getFullYear().toString().slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
+  return prefix+d.getFullYear().toString().slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
 }
 
-async function submitForm(){
-  if(!document.getElementById('agree').checked){
-    alert('Vui lòng xác nhận cam đoan thông tin trước khi gửi.');
-    return;
-  }
+function buildRecord(code){
   const c=calc();
   const ever=document.querySelector('input[name=ever]:checked');
-  const code=genCode();
-  const record={
+  return {
     code, submittedAt:new Date().toISOString(),
     fullname:document.getElementById('fullname').value,
     dob:document.getElementById('dob').value,
@@ -708,28 +814,54 @@ async function submitForm(){
     gender: document.getElementById('gender').value==='nam'?'Nam':'Nữ',
     income:c.income,
     method:methodLabel(c.method),
-    payable:Math.round(c.payable)
+    payable:Math.round(c.payable),
+    periodTotal: (c.method==='3'||c.method==='6'||c.method==='12') ? Math.round(c.payable*c.months) : ''
   };
+}
+
+async function sendToSheet(record, sheetType){
+  if(!GOOGLE_SHEET_WEBAPP_URL) return 'notconfigured';
+  try{
+    await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({...record, sheetType})
+    });
+    return 'sent';
+  }catch(e){
+    console.error('Lỗi gửi sang Google Sheet', e);
+    return 'failed';
+  }
+}
+
+// Khi người dùng bấm "Xem lại & gửi đăng ký" (vào Bước 5) — ghi nhận là một lượt TƯ VẤN
+// vào sheet phụ "Tư vấn", chưa phải đăng ký chính thức. Chỉ ghi một lần mỗi phiên.
+let tuvanLogged=false;
+async function logConsultation(){
+  if(tuvanLogged) return;
+  tuvanLogged=true;
+  const code=genCode('TV');
+  const record=buildRecord(code);
+  try{
+    await window.storage.set('bhxh_tv:'+code, JSON.stringify(record), true);
+  }catch(e){ console.error('Lỗi lưu tư vấn nội bộ', e); }
+  await sendToSheet(record, 'tuvan');
+}
+
+async function submitForm(){
+  if(!document.getElementById('agree').checked){
+    alert('Vui lòng xác nhận cam đoan thông tin trước khi gửi.');
+    return;
+  }
+  const code=genCode('TN');
+  const record=buildRecord(code);
 
   try{
     await window.storage.set('bhxh_tn:'+code, JSON.stringify(record), true);
   }catch(e){ console.error('Lỗi lưu dữ liệu nội bộ', e); }
 
-  let sheetStatus = 'notconfigured';
-  if(GOOGLE_SHEET_WEBAPP_URL){
-    try{
-      await fetch(GOOGLE_SHEET_WEBAPP_URL, {
-        method:'POST',
-        mode:'no-cors',
-        headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body: JSON.stringify(record)
-      });
-      sheetStatus = 'sent';
-    }catch(e){
-      console.error('Lỗi gửi sang Google Sheet', e);
-      sheetStatus = 'failed';
-    }
-  }
+  const sheetStatus = await sendToSheet(record, 'dangky');
 
   document.querySelectorAll('.panel[data-step]').forEach(p=>p.style.display='none');
   document.getElementById('stepnav').style.display='none';
@@ -773,11 +905,11 @@ async function loadAdmin(){
     }
     records.sort((a,b)=> (b.submittedAt||'').localeCompare(a.submittedAt||''));
     lastRecords=records;
-    let html='<table><tr><th>Mã</th><th>Họ tên</th><th>SĐT</th><th>Nhóm</th><th>Thu nhập chọn</th><th>Đóng/tháng</th><th>Thời gian</th></tr>';
+    let html='<div class="table-scroll"><table><tr><th>Mã</th><th>Họ tên</th><th>SĐT</th><th>Nhóm</th><th>Thu nhập chọn</th><th>Đóng/tháng</th><th>Thời gian</th></tr>';
     records.forEach(r=>{
       html+=`<tr><td>${r.code}</td><td>${r.fullname}</td><td>${r.phone}</td><td>${r.group}</td><td>${fmt(r.income)}</td><td>${fmt(r.payable)}</td><td>${new Date(r.submittedAt).toLocaleString('vi-VN')}</td></tr>`;
     });
-    html+='</table>';
+    html+='</table></div>';
     wrap.innerHTML=html;
   }catch(e){
     wrap.textContent='Không tải được dữ liệu.';
@@ -786,8 +918,8 @@ async function loadAdmin(){
 }
 function exportCSV(){
   if(!lastRecords.length){ alert('Chưa có dữ liệu để xuất.'); return; }
-  const headers=['Mã','Họ tên','Ngày sinh','CCCD','SĐT','Địa chỉ','Đã từng tham gia','Nhóm đối tượng','Giới tính','Thu nhập chọn','Phương thức','Đóng/tháng','Thời gian gửi'];
-  const rows=lastRecords.map(r=>[r.code,r.fullname,r.dob,r.cccd,r.phone,r.address,r.ever,r.group,r.gender,r.income,r.method,r.payable,r.submittedAt]);
+  const headers=['Mã','Họ tên','Ngày sinh','CCCD','SĐT','Địa chỉ','Đã từng tham gia','Nhóm đối tượng','Giới tính','Thu nhập chọn','Phương thức','Đóng/tháng','Tổng tiền theo phương thức','Thời gian gửi'];
+  const rows=lastRecords.map(r=>[r.code,r.fullname,r.dob,r.cccd,r.phone,r.address,r.ever,r.group,r.gender,r.income,r.method,r.payable,r.periodTotal||'',r.submittedAt]);
   let csv='\uFEFF'+headers.join(',')+'\n'+rows.map(row=>row.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob);
